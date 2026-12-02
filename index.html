@@ -5,25 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Javlon R. Davronov, PhD — Mathematician</title>
 <meta name="description" content="Javlon R. Davronov, PhD — Acting Associate Professor of Mathematics, Tashkent International University. Optimal quadrature and interpolation formulas.">
+<link rel="alternate" hreflang="uz" href="https://javlondavronov.github.io/uz.html">
+<link rel="alternate" hreflang="en" href="https://javlondavronov.github.io/">
+<link rel="alternate" hreflang="ru" href="https://javlondavronov.github.io/ru.html">
 <style>
-  :root{
-    --bg:#fafaf7; --card:#ffffff; --ink:#1d2430; --muted:#5c6675;
-    --line:#e6e3dc; --accent:#1f4e79; --accent-soft:#e8eff6;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#14171c; --card:#1b1f26; --ink:#e7e9ed; --muted:#9aa3b1;
-           --line:#2c323c; --accent:#7fb0e0; --accent-soft:#1f2a37; }
-  }
+  :root{--bg:#fafaf7;--card:#fff;--ink:#1d2430;--muted:#5c6675;--line:#e6e3dc;--accent:#1f4e79;--accent-soft:#e8eff6}
+  @media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1b1f26;--ink:#e7e9ed;--muted:#9aa3b1;--line:#2c323c;--accent:#7fb0e0;--accent-soft:#1f2a37}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font:16px/1.65 Georgia,"Times New Roman",serif}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:900px;margin:0 auto;padding:48px 24px 80px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,"Times New Roman",serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 24px 80px}
+  .langs{display:flex;justify-content:flex-end;gap:6px;margin-bottom:18px;font:13px/1 system-ui,sans-serif}
+  .langs a{padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--muted)}
+  .langs a.on{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+  .langs a:hover{text-decoration:none;border-color:var(--accent)}
   header{display:flex;gap:28px;align-items:center;padding-bottom:28px;border-bottom:1px solid var(--line)}
-  .avatar{flex:0 0 130px;width:130px;height:130px;border-radius:50%;object-fit:cover;
-          object-position:center top;border:3px solid var(--card);
-          box-shadow:0 0 0 1px var(--line)}
+  .avatar{flex:0 0 130px;width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:center top;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
   h1{margin:0;font-size:2.1rem;line-height:1.2}
   .role{margin:6px 0 12px;color:var(--muted);font-size:1.05rem}
   .links{display:flex;flex-wrap:wrap;gap:8px;font:14px/1 system-ui,sans-serif}
@@ -31,98 +28,60 @@
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 8px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
   .stat b{display:block;font:700 1.6rem/1.1 system-ui,sans-serif;color:var(--accent)}
-  .stat span{font:13px/1.3 system-ui,sans-serif;color:var(--muted)}
-  nav{position:sticky;top:0;background:var(--bg);z-index:2;margin:24px 0 0;
-      padding:10px 0;border-bottom:1px solid var(--line);
-      display:flex;flex-wrap:wrap;gap:16px;font:14px/1 system-ui,sans-serif}
-  section{margin-top:40px}
-  h2{font:700 13px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
-     color:var(--accent);margin:0 0 16px}
+  .stat span{display:block;font:13px/1.35 system-ui,sans-serif;color:var(--muted)}
+  nav{position:sticky;top:0;background:var(--bg);z-index:2;margin:24px 0 0;padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;font:14px/1 system-ui,sans-serif}
+  section{margin-top:40px;scroll-margin-top:50px}
+  h2{font:700 13px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
   h3{font-size:1rem;margin:0 0 6px}
   .item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin-bottom:18px}
   .item .date{font:13px/1.6 system-ui,sans-serif;color:var(--muted);white-space:nowrap}
   .item .where{grid-column:1/-1;color:var(--muted);font-size:.95rem}
   .item ul{grid-column:1/-1;margin:6px 0 0;padding-left:20px}
   ul.plain{padding-left:20px;margin:0}
-  ol.pubs{padding-left:22px;margin:0}
-  ol.pubs li{margin-bottom:10px}
-  .tag{display:inline-block;font:11px/1 system-ui,sans-serif;padding:4px 7px;border-radius:4px;
-       background:var(--accent-soft);color:var(--accent);margin-left:4px;vertical-align:1px}
-  details{margin-top:8px}
-  summary{cursor:pointer;color:var(--accent);font:14px/1.4 system-ui,sans-serif}
+  ol.pubs{padding-left:22px;margin:0} ol.pubs li{margin-bottom:10px}
+  .tag{display:inline-block;font:11px/1 system-ui,sans-serif;padding:4px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-left:4px;vertical-align:1px}
+  details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font:14px/1.4 system-ui,sans-serif}
   .muted{color:var(--muted)}
-  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
-         color:var(--muted);font:13px/1.5 system-ui,sans-serif}
-  @media (max-width:640px){
-    header{flex-direction:column;text-align:center}
-    .links{justify-content:center}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .item{grid-template-columns:1fr}
-  }
-  @media print{ nav{display:none} .wrap{padding:0} }
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font:13px/1.5 system-ui,sans-serif}
+  @media (max-width:640px){header{flex-direction:column;text-align:center}.links{justify-content:center}.stats{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:1fr}}
+  @media print{nav,.langs{display:none}.wrap{padding:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
+<div class="langs"><a href="uz.html" hreflang="uz" lang="uz">O‘zbekcha</a><a href="index.html" hreflang="en" lang="en" class="on" aria-current="page">English</a><a href="ru.html" hreflang="ru" lang="ru">Русский</a></div>
+
 <header>
-  <img class="avatar" src="Davronov_J_R.webp" alt="Javlon R. Davronov">
+  <img class="avatar" src="Davronov_J_R.webp" alt="Javlon R. Davronov, PhD">
   <div>
     <h1>Javlon R. Davronov, PhD</h1>
     <p class="role">Acting Associate Professor of Mathematics · Tashkent International University<br>Tashkent, Uzbekistan</p>
-    <div class="links">
-      <a href="mailto:javlondavronov77@gmail.com">✉ javlondavronov77@gmail.com</a>
-      <a href="https://orcid.org/0000-0002-5544-6662" target="_blank" rel="noopener">ORCID</a>
-      <a href="https://www.scopus.com/authid/detail.uri?authorId=58451434500" target="_blank" rel="noopener">Scopus</a>
-      <a href="https://www.webofscience.com/wos/author/record/LTE-2012-2024" target="_blank" rel="noopener">Web of Science</a>
-      <a href="https://scholar.google.com/citations?user=2yTooQgAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-      <a href="https://github.com/JavlonDavronov" target="_blank" rel="noopener">GitHub</a>
-    </div>
+    <div class="links"><a href="mailto:javlondavronov77@gmail.com">✉ javlondavronov77@gmail.com</a><a href="https://orcid.org/0000-0002-5544-6662" target="_blank" rel="noopener">ORCID</a><a href="https://www.scopus.com/authid/detail.uri?authorId=58451434500" target="_blank" rel="noopener">Scopus</a><a href="https://www.webofscience.com/wos/author/record/LTE-2012-2024" target="_blank" rel="noopener">Web of Science</a><a href="https://scholar.google.com/citations?user=2yTooQgAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/JavlonDavronov" target="_blank" rel="noopener">GitHub</a></div>
   </div>
 </header>
 
-<div class="stats">
-  <div class="stat"><b>13</b><span>peer-reviewed publications</span></div>
-  <div class="stat"><b>59</b><span>Google Scholar citations</span></div>
-  <div class="stat"><b>4</b><span>h-index (Google Scholar)</span></div>
-  <div class="stat"><b>16</b><span>conference contributions</span></div>
-</div>
+<div class="stats"><div class="stat"><b>13</b><span>peer-reviewed publications</span></div><div class="stat"><b>59</b><span>Google Scholar citations</span></div><div class="stat"><b>4</b><span>h-index (Google Scholar)</span></div><div class="stat"><b>16</b><span>conference contributions</span></div></div>
 
-<nav>
-  <a href="#about">About</a><a href="#research">Research</a><a href="#education">Education</a>
-  <a href="#experience">Experience</a><a href="#teaching">Teaching</a>
-  <a href="#publications">Publications</a><a href="#skills">Skills</a>
-</nav>
+<nav><a href="#about">About</a><a href="#research">Research</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#teaching">Teaching</a><a href="#publications">Publications</a><a href="#skills">Skills</a></nav>
 
 <section id="about">
   <h2>Profile</h2>
-  <p>Computational mathematician (PhD, 2025) specializing in the theory of optimal quadrature and interpolation formulas in Sobolev and Hilbert spaces. Author of 13 peer-reviewed publications — including a Q1 article in the <em>Journal of Inequalities and Applications</em> and five Scopus-indexed papers — and 16 conference contributions. Developed a constructive framework of discrete analogues of high-order differential operators that yields explicit optimal quadrature coefficients.</p>
-  <p>Currently Acting Associate Professor at Tashkent International University, designing undergraduate mathematics courses and LaTeX-based teaching materials. Recipient of the Academician T.A. Sarymsakov Scholarship (2024) and an Orhun Exchange Program academic staff mobility (Istanbul Ticaret University, Türkiye, 2025).</p>
+  <p>Computational mathematician (PhD, 2025) specializing in the theory of optimal quadrature and interpolation formulas in Sobolev and Hilbert spaces. Author of 13 peer-reviewed publications — including a Q1 article in the <em>Journal of Inequalities and Applications</em> and five Scopus-indexed papers — and 16 conference contributions. Developed a constructive framework of discrete analogues of high-order differential operators that yields explicit optimal quadrature coefficients.</p><p>Currently Acting Associate Professor at Tashkent International University, designing undergraduate mathematics courses and LaTeX-based teaching materials. Recipient of the Academician T.A. Sarymsakov Scholarship (2024) and an Orhun Exchange Program academic staff mobility (Istanbul Ticaret University, Türkiye, 2025).</p>
   <p class="muted">Scopus h-index 3 · Web of Science h-index 2 · Scopus Author ID 58451434500<br>
   ORCID <a href="https://orcid.org/0000-0002-5544-6662" target="_blank" rel="noopener">0000-0002-5544-6662</a> · Web of Science ResearcherID <a href="https://www.webofscience.com/wos/author/record/LTE-2012-2024" target="_blank" rel="noopener">LTE-2012-2024</a></p>
 </section>
 
 <section id="research">
   <h2>Research Interests</h2>
-  <ul class="plain">
-    <li>Optimal quadrature and interpolation formulas in Sobolev and Hilbert spaces (Sobolev’s method, Sard’s problem)</li>
-    <li>Discrete analogues of high-order differential operators and their applications</li>
-    <li>Approximate computation of fractional-order integrals</li>
-    <li>Fourier integrals and mathematical foundations of computed tomography</li>
-    <li>Functional-analytic methods in numerical analysis; Hilbert space theory</li>
-  </ul>
+  <ul class="plain"><li>Optimal quadrature and interpolation formulas in Sobolev and Hilbert spaces (Sobolev’s method, Sard’s problem)</li><li>Discrete analogues of high-order differential operators and their applications</li><li>Approximate computation of fractional-order integrals</li><li>Fourier integrals and mathematical foundations of computed tomography</li><li>Functional-analytic methods in numerical analysis; Hilbert space theory</li></ul>
 </section>
 
 <section id="education">
   <h2>Education</h2>
   <div class="item">
     <h3>PhD in Physical and Mathematical Sciences</h3><span class="date">2025</span>
-    <div class="where">Computational and Discrete Mathematics (01.01.03) · National University of Uzbekistan, Tashkent · conferred 24 September 2025</div>
-    <ul>
-      <li>Dissertation: “Optimal Algorithms of Approximate Integration Exact for the Fundamental Solution of Higher-Order Differential Operators”</li>
-      <li>Doctoral research at V.I. Romanovskiy Institute of Mathematics, Academy of Sciences of Uzbekistan (2022–2024)</li>
-      <li>Advisor: Prof. Kh.M. Shadimetov</li>
-    </ul>
+    <div class="where">Computational and Discrete Mathematics (01.01.03) · National University of Uzbekistan, Tashkent · conferred 24 September 2025</div><ul><li>Dissertation: “Optimal Algorithms of Approximate Integration Exact for the Fundamental Solution of Higher-Order Differential Operators”</li><li>Doctoral research at V.I. Romanovskiy Institute of Mathematics, Academy of Sciences of Uzbekistan (2022–2024)</li><li>Advisor: Prof. Kh.M. Shadimetov</li></ul>
   </div>
   <div class="item">
     <h3>MSc in Mathematics</h3><span class="date">2018 – 2020</span>
@@ -138,11 +97,7 @@
   <h2>Academic Appointments</h2>
   <div class="item">
     <h3>Acting Associate Professor</h3><span class="date">Feb 2025 – Present</span>
-    <div class="where">Department of Exact Sciences and Digital Technologies, Tashkent International University</div>
-    <ul>
-      <li>Teach six undergraduate courses: Calculus I &amp; II, Linear Algebra, Discrete Structures, Differential Equations, and Mathematics for Economists.</li>
-      <li>Design syllabi, lecture notes, and problem sets in LaTeX.</li>
-    </ul>
+    <div class="where">Department of Exact Sciences and Digital Technologies, Tashkent International University</div><ul><li>Teach six undergraduate courses: Calculus I &amp; II, Linear Algebra, Discrete Structures, Differential Equations, and Mathematics for Economists.</li><li>Design syllabi, lecture notes, and problem sets in LaTeX.</li></ul>
   </div>
   <div class="item">
     <h3>Lecturer</h3><span class="date">2024 – Feb 2025</span>
@@ -150,11 +105,7 @@
   </div>
   <div class="item">
     <h3>Doctoral Researcher (PhD Candidate)</h3><span class="date">2022 – 2024</span>
-    <div class="where">V.I. Romanovskiy Institute of Mathematics, Academy of Sciences of Uzbekistan</div>
-    <ul>
-      <li>Developed discrete analogues of high-order differential operators and applied them to construct optimal quadrature formulas (<em>Journal of Inequalities and Applications</em>, Q1).</li>
-      <li>Performed symbolic and numerical computations in Maple to derive and verify optimal coefficients.</li>
-    </ul>
+    <div class="where">V.I. Romanovskiy Institute of Mathematics, Academy of Sciences of Uzbekistan</div><ul><li>Developed discrete analogues of high-order differential operators and applied them to construct optimal quadrature formulas (<em>Journal of Inequalities and Applications</em>, Q1).</li><li>Performed symbolic and numerical computations in Maple to derive and verify optimal coefficients.</li></ul>
   </div>
   <div class="item">
     <h3>Research Intern</h3><span class="date">2021 – 2022</span>
@@ -168,16 +119,14 @@
 
 <section id="teaching">
   <h2>Teaching</h2>
-  <p><b>Tashkent International University</b> (2024 – present): Calculus I; Calculus II; Linear Algebra; Discrete Structures; Differential Equations; Mathematics for Economists</p>
-  <p><b>Bukhara State University</b> (2020): Mathematical Analysis; Linear Algebra</p>
+  <p><b>Tashkent International University</b> (2024 – present): Calculus I; Calculus II; Linear Algebra; Discrete Structures; Differential Equations; Mathematics for Economists</p><p><b>Bukhara State University</b> (2020): Mathematical Analysis; Linear Algebra</p>
 </section>
 
 <section>
   <h2>International Mobility &amp; Awards</h2>
   <div class="item">
     <h3>Orhun Exchange Program — Academic Staff Mobility</h3><span class="date">2–9 Nov 2025</span>
-    <div class="where">Istanbul Ticaret University, Istanbul, Türkiye</div>
-    <ul><li>Co-delivered a 6-hour professional development seminar for university faculty as visiting academic staff.</li></ul>
+    <div class="where">Istanbul Ticaret University, Istanbul, Türkiye</div><ul><li>Co-delivered a 6-hour professional development seminar for university faculty as visiting academic staff.</li></ul>
   </div>
   <div class="item">
     <h3>Academician T.A. Sarymsakov Scholarship — Winner</h3><span class="date">Jan 2024</span>
@@ -187,26 +136,10 @@
 
 <section id="publications">
   <h2>Selected Publications</h2>
-  <ol class="pubs">
-    <li>Shadimetov Kh.M., <b>Davronov J.R.</b> “The discrete analogue of a high-order differential operator and its application to finding coefficients of optimal quadrature formulas.” <em>Journal of Inequalities and Applications</em>, 2024, Article 46. <a href="https://doi.org/10.1186/s13660-024-03111-7" target="_blank" rel="noopener">DOI</a> <span class="tag">Q1</span><span class="tag">Scopus</span><span class="tag">WoS</span></li>
-    <li>Hayotov A.R., Babaev S.S., Abduakhadov A., <b>Davronov J.</b> “An optimal quadrature formula exact to the exponential function by the phi function method.” <em>Studia Universitatis Babeș-Bolyai Mathematica</em>, 69(3) (2024), 651–663. <a href="https://doi.org/10.24193/subbmath.2024.3.11" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li>
-    <li>Shadimetov Kh.M., <b>Davronov J.R.</b> “Construction of the optimal quadrature formula in the L<sub>2</sub><sup>(2,0)</sup>(0,1) space by Sobolev’s method.” <em>AIP Conference Proceedings</em>, 3004, 060039 (2024). <a href="https://doi.org/10.1063/5.0199831" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li>
-    <li>Babaev S.S., <b>Davronov J.R.</b>, Mirzakulov J., Mirzaeva G., Amonova N. “Constructing basis functions in the W<sub>2</sub><sup>(1,0)</sup> space for the finite element method for 1D two-point boundary-value problems.” <em>AIP Conference Proceedings</em>, 3004, 060019 (2024). <a href="https://doi.org/10.1063/5.0199590" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li>
-    <li>Shadimetov Kh.M., <b>Davronov J.R.</b> “On an optimal quadrature formula in the sense of Sard in the Sobolev space L<sub>2</sub><sup>(2,0)</sup>(0,1).” <em>Uzbek Mathematical Journal</em>, 67(1) (2023), 120–128. <a href="https://doi.org/10.29229/uzmj.2023-1-16" target="_blank" rel="noopener">DOI</a></li>
-    <li>Babaev S.S., <b>Davronov J.R.</b>, Abdullaev A., Polvonov S. “Optimal interpolation formulas exact for trigonometric functions.” <em>AIP Conference Proceedings</em>, 2781, 020064 (2023). <a href="https://doi.org/10.1063/5.0144754" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li>
-  </ol>
-
+  <ol class="pubs"><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “The discrete analogue of a high-order differential operator and its application to finding coefficients of optimal quadrature formulas.” <em>Journal of Inequalities and Applications</em>, 2024, Article 46. <a href="https://doi.org/10.1186/s13660-024-03111-7" target="_blank" rel="noopener">DOI</a> <span class="tag">Q1</span><span class="tag">Scopus</span><span class="tag">WoS</span></li><li>Hayotov A.R., Babaev S.S., Abduakhadov A., <b>Davronov J.</b> “An optimal quadrature formula exact to the exponential function by the phi function method.” <em>Studia Universitatis Babeș-Bolyai Mathematica</em>, 69(3) (2024), 651–663. <a href="https://doi.org/10.24193/subbmath.2024.3.11" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “Construction of the optimal quadrature formula in the L<sub>2</sub><sup>(2,0)</sup>(0,1) space by Sobolev’s method.” <em>AIP Conference Proceedings</em>, 3004, 060039 (2024). <a href="https://doi.org/10.1063/5.0199831" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li><li>Babaev S.S., <b>Davronov J.R.</b>, Mirzakulov J., Mirzaeva G., Amonova N. “Constructing basis functions in the W<sub>2</sub><sup>(1,0)</sup> space for the finite element method for 1D two-point boundary-value problems.” <em>AIP Conference Proceedings</em>, 3004, 060019 (2024). <a href="https://doi.org/10.1063/5.0199590" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “On an optimal quadrature formula in the sense of Sard in the Sobolev space L<sub>2</sub><sup>(2,0)</sup>(0,1).” <em>Uzbek Mathematical Journal</em>, 67(1) (2023), 120–128. <a href="https://doi.org/10.29229/uzmj.2023-1-16" target="_blank" rel="noopener">DOI</a></li><li>Babaev S.S., <b>Davronov J.R.</b>, Abdullaev A., Polvonov S. “Optimal interpolation formulas exact for trigonometric functions.” <em>AIP Conference Proceedings</em>, 2781, 020064 (2023). <a href="https://doi.org/10.1063/5.0144754" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li></ol>
   <details>
     <summary>Other journal articles (7)</summary>
-    <ol class="pubs" start="7" style="margin-top:12px">
-      <li><b>Davronov J.R.</b> “The extremal function of the optimal interpolation formula in the L<sub>2</sub><sup>(1,0)</sup>(0,1) space.” <em>Scientific Reports of Bukhara State University</em>, No. 9 (2026), 65–69. (In Uzbek)</li>
-      <li><b>Davronov J.R.</b> “A discrete analogue of an eighth-order differential operator.” <em>Problems of Computational and Applied Mathematics</em>, No. 2(48) (2023), 100–108. (In Russian)</li>
-      <li><b>Davronov J.R.</b> “On a discrete system of Wiener–Hopf type.” <em>Problems of Computational and Applied Mathematics</em>, No. 5/1(44) (2022), 84–92. (In Russian)</li>
-      <li>Boltaev A.K., <b>Davronov J.R.</b> “A discrete analogue of the operator d⁴/dx⁴ + 1 and its properties.” <em>Bulletin of the Institute of Mathematics</em>, No. 5 (2022), 41–49.</li>
-      <li>Boltaev A.K., <b>Davronov J.R.</b> “Coefficients of the optimal quadrature formula in the sense of Sard in the Sobolev space L<sub>2</sub><sup>(1,0)</sup>(0,1).” <em>Bulletin of the Institute of Mathematics</em>, No. 5 (2021), 40–49. (In Uzbek)</li>
-      <li>Babaev S.S., Mamatova N.H., <b>Davronov J.R.</b> “On an optimal interpolation formula in the space W<sub>2,σ</sub><sup>(1,0)</sup>.” <em>Bulletin of the Institute of Mathematics</em>, No. 4 (2020), 1–12.</li>
-      <li><b>Davronov J.R.</b> “The idea of the Galerkin method.” <em>Vestnik Nauki i Obrazovaniya</em>, 2020, 6–9. (In Russian)</li>
-    </ol>
+    <ol class="pubs" start="7" style="margin-top:12px"><li><b>Davronov J.R.</b> “The extremal function of the optimal interpolation formula in the L<sub>2</sub><sup>(1,0)</sup>(0,1) space.” <em>Scientific Reports of Bukhara State University</em>, No. 9 (2026), 65–69. (In Uzbek)</li><li><b>Davronov J.R.</b> “A discrete analogue of an eighth-order differential operator.” <em>Problems of Computational and Applied Mathematics</em>, No. 2(48) (2023), 100–108. (In Russian)</li><li><b>Davronov J.R.</b> “On a discrete system of Wiener–Hopf type.” <em>Problems of Computational and Applied Mathematics</em>, No. 5/1(44) (2022), 84–92. (In Russian)</li><li>Boltaev A.K., <b>Davronov J.R.</b> “A discrete analogue of the operator d⁴/dx⁴ + 1 and its properties.” <em>Bulletin of the Institute of Mathematics</em>, No. 5 (2022), 41–49.</li><li>Boltaev A.K., <b>Davronov J.R.</b> “Coefficients of the optimal quadrature formula in the sense of Sard in the Sobolev space L<sub>2</sub><sup>(1,0)</sup>(0,1).” <em>Bulletin of the Institute of Mathematics</em>, No. 5 (2021), 40–49. (In Uzbek)</li><li>Babaev S.S., Mamatova N.H., <b>Davronov J.R.</b> “On an optimal interpolation formula in the space W<sub>2,σ</sub><sup>(1,0)</sup>.” <em>Bulletin of the Institute of Mathematics</em>, No. 4 (2020), 1–12.</li><li><b>Davronov J.R.</b> “The idea of the Galerkin method.” <em>Vestnik Nauki i Obrazovaniya</em>, 2020, 6–9. (In Russian)</li></ol>
   </details>
   <p class="muted" style="margin-top:14px">Plus 16 conference abstracts (2018–2023), including the VII World Congress of Turkic World Mathematicians (TWMS 2023). Full list available on request.</p>
 </section>
