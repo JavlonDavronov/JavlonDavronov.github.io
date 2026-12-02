@@ -45,7 +45,21 @@
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font:13px/1.5 system-ui,sans-serif}
   @media (max-width:640px){header{flex-direction:column;text-align:center}.links{justify-content:center}.stats{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:1fr}}
   @media print{nav,.langs{display:none}.wrap{padding:0}}
+
+  h3.sub{font:600 15px/1.3 system-ui,sans-serif;margin:24px 0 10px;color:var(--ink)}
+  h3.sub .count{font-weight:500;color:var(--muted);margin-left:4px}
+  .pubtools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;font:14px/1 system-ui,sans-serif}
+  .btn{display:inline-block;padding:9px 14px;border-radius:8px;background:var(--accent);color:var(--bg)!important;font:600 14px/1 system-ui,sans-serif}
+  .btn:hover{text-decoration:none;opacity:.9}
+  .btn.ghost{background:transparent;color:var(--accent)!important;border:1px solid var(--line)}
+  .plinks{margin-top:4px;display:flex;gap:10px;align-items:center;font:13px/1 system-ui,sans-serif}
+  button.bib{font:13px/1 system-ui,sans-serif;color:var(--accent);background:none;border:1px solid var(--line);border-radius:4px;padding:3px 7px;cursor:pointer}
+  button.bib:hover{border-color:var(--accent)}
+  pre.bibtex{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;margin:8px 0 0}
+  .cvbtn{margin-top:14px}
 </style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},chtml:{scale:0.95}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -58,6 +72,7 @@
     <h1>Javlon R. Davronov, PhD</h1>
     <p class="role">Matematika dotsenti v.b. · Toshkent xalqaro universiteti<br>Toshkent, O‘zbekiston</p>
     <div class="links"><a href="mailto:javlondavronov77@gmail.com">✉ javlondavronov77@gmail.com</a><a href="https://orcid.org/0000-0002-5544-6662" target="_blank" rel="noopener">ORCID</a><a href="https://www.scopus.com/authid/detail.uri?authorId=58451434500" target="_blank" rel="noopener">Scopus</a><a href="https://www.webofscience.com/wos/author/record/LTE-2012-2024" target="_blank" rel="noopener">Web of Science</a><a href="https://scholar.google.com/citations?user=2yTooQgAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/JavlonDavronov" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="cvbtn"><a class="btn" href="Javlon_Davronov_CV.pdf" download>⬇ CV’ni yuklab olish (PDF)</a></div>
   </div>
 </header>
 
@@ -135,13 +150,122 @@
 </section>
 
 <section id="publications">
-  <h2>Tanlangan nashrlar</h2>
-  <ol class="pubs"><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “The discrete analogue of a high-order differential operator and its application to finding coefficients of optimal quadrature formulas.” <em>Journal of Inequalities and Applications</em>, 2024, Article 46. <a href="https://doi.org/10.1186/s13660-024-03111-7" target="_blank" rel="noopener">DOI</a> <span class="tag">Q1</span><span class="tag">Scopus</span><span class="tag">WoS</span></li><li>Hayotov A.R., Babaev S.S., Abduakhadov A., <b>Davronov J.</b> “An optimal quadrature formula exact to the exponential function by the phi function method.” <em>Studia Universitatis Babeș-Bolyai Mathematica</em>, 69(3) (2024), 651–663. <a href="https://doi.org/10.24193/subbmath.2024.3.11" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “Construction of the optimal quadrature formula in the L<sub>2</sub><sup>(2,0)</sup>(0,1) space by Sobolev’s method.” <em>AIP Conference Proceedings</em>, 3004, 060039 (2024). <a href="https://doi.org/10.1063/5.0199831" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li><li>Babaev S.S., <b>Davronov J.R.</b>, Mirzakulov J., Mirzaeva G., Amonova N. “Constructing basis functions in the W<sub>2</sub><sup>(1,0)</sup> space for the finite element method for 1D two-point boundary-value problems.” <em>AIP Conference Proceedings</em>, 3004, 060019 (2024). <a href="https://doi.org/10.1063/5.0199590" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “On an optimal quadrature formula in the sense of Sard in the Sobolev space L<sub>2</sub><sup>(2,0)</sup>(0,1).” <em>Uzbek Mathematical Journal</em>, 67(1) (2023), 120–128. <a href="https://doi.org/10.29229/uzmj.2023-1-16" target="_blank" rel="noopener">DOI</a></li><li>Babaev S.S., <b>Davronov J.R.</b>, Abdullaev A., Polvonov S. “Optimal interpolation formulas exact for trigonometric functions.” <em>AIP Conference Proceedings</em>, 2781, 020064 (2023). <a href="https://doi.org/10.1063/5.0144754" target="_blank" rel="noopener">DOI</a> <span class="tag">Scopus</span></li></ol>
+  <h2>Nashrlar</h2>
+  <div class="pubtools">
+    <a class="btn" href="publications.bib" download>⬇ Hammasini yuklab olish (BibTeX)</a>
+    <a class="btn ghost" href="https://scholar.google.com/citations?user=2yTooQgAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+  </div>
+  <h3 class="sub">Jurnal maqolalari <span class="count">10</span></h3>
+  <ol class="pubs"><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “The discrete analogue of a high-order differential operator and its application to finding coefficients of optimal quadrature formulas.” <em>Journal of Inequalities and Applications</em>, 2024, Article 46. <span class="tag">Q1</span><span class="tag">Scopus</span><span class="tag">WoS</span><div class="plinks"><a href="https://doi.org/10.1186/s13660-024-03111-7" target="_blank" rel="noopener">DOI</a> <button type="button" class="bib" data-key="Shadimetov2024JIA">BibTeX</button></div><pre class="bibtex" id="bib-Shadimetov2024JIA" hidden>@article{Shadimetov2024JIA,
+  author    = {Shadimetov, Kh.M. and Davronov, J.R.},
+  title     = {{The discrete analogue of a high-order differential operator and its application to finding coefficients of optimal quadrature formulas}},
+  journal   = {Journal of Inequalities and Applications},
+  year      = {2024},
+  volume    = {2024},
+  pages     = {46},
+  doi       = {10.1186/s13660-024-03111-7}
+}</pre></li><li>Hayotov A.R., Babaev S.S., Abduakhadov A., <b>Davronov J.</b> “An optimal quadrature formula exact to the exponential function by the phi function method.” <em>Studia Universitatis Babeș-Bolyai Mathematica</em>, 69(3) (2024), 651–663. <span class="tag">Scopus</span><div class="plinks"><a href="https://doi.org/10.24193/subbmath.2024.3.11" target="_blank" rel="noopener">DOI</a> <button type="button" class="bib" data-key="Hayotov2024SUBBM">BibTeX</button></div><pre class="bibtex" id="bib-Hayotov2024SUBBM" hidden>@article{Hayotov2024SUBBM,
+  author    = {Hayotov, A.R. and Babaev, S.S. and Abduakhadov, A. and Davronov, J.},
+  title     = {{An optimal quadrature formula exact to the exponential function by the phi function method}},
+  journal   = {Studia Universitatis Babeș-Bolyai Mathematica},
+  year      = {2024},
+  volume    = {69},
+  number    = {3},
+  pages     = {651--663},
+  doi       = {10.24193/subbmath.2024.3.11}
+}</pre></li><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “On an optimal quadrature formula in the sense of Sard in the Sobolev space \(L_2^{(2,0)}(0,1)\).” <em>Uzbek Mathematical Journal</em>, 67(1) (2023), 120–128. <div class="plinks"><a href="https://doi.org/10.29229/uzmj.2023-1-16" target="_blank" rel="noopener">DOI</a> <button type="button" class="bib" data-key="Shadimetov2023UMJ">BibTeX</button></div><pre class="bibtex" id="bib-Shadimetov2023UMJ" hidden>@article{Shadimetov2023UMJ,
+  author    = {Shadimetov, Kh.M. and Davronov, J.R.},
+  title     = {{On an optimal quadrature formula in the sense of Sard in the Sobolev space $L_2^{(2,0)}(0,1)$}},
+  journal   = {Uzbek Mathematical Journal},
+  year      = {2023},
+  volume    = {67},
+  number    = {1},
+  pages     = {120--128},
+  doi       = {10.29229/uzmj.2023-1-16}
+}</pre></li><li><b>Davronov J.R.</b> “The extremal function of the optimal interpolation formula in the \(L_2^{(1,0)}(0,1)\) space.” <em>Scientific Reports of Bukhara State University</em>, No. 9 (2026), 65–69. <span class="muted">(o‘zbek tilida)</span> <div class="plinks"><button type="button" class="bib" data-key="Davronov2026BSU">BibTeX</button></div><pre class="bibtex" id="bib-Davronov2026BSU" hidden>@article{Davronov2026BSU,
+  author    = {Davronov, J.R.},
+  title     = {{The extremal function of the optimal interpolation formula in the $L_2^{(1,0)}(0,1)$ space}},
+  journal   = {Scientific Reports of Bukhara State University},
+  year      = {2026},
+  number    = {9},
+  pages     = {65--69},
+  language  = {uzbek}
+}</pre></li><li><b>Davronov J.R.</b> “A discrete analogue of an eighth-order differential operator.” <em>Problems of Computational and Applied Mathematics</em>, No. 2(48) (2023), 100–108. <span class="muted">(rus tilida)</span> <div class="plinks"><button type="button" class="bib" data-key="Davronov2023PCAM">BibTeX</button></div><pre class="bibtex" id="bib-Davronov2023PCAM" hidden>@article{Davronov2023PCAM,
+  author    = {Davronov, J.R.},
+  title     = {{A discrete analogue of an eighth-order differential operator}},
+  journal   = {Problems of Computational and Applied Mathematics},
+  year      = {2023},
+  number    = {2(48)},
+  pages     = {100--108},
+  language  = {russian}
+}</pre></li><li><b>Davronov J.R.</b> “On a discrete system of Wiener–Hopf type.” <em>Problems of Computational and Applied Mathematics</em>, No. 5/1(44) (2022), 84–92. <span class="muted">(rus tilida)</span> <div class="plinks"><button type="button" class="bib" data-key="Davronov2022PCAM">BibTeX</button></div><pre class="bibtex" id="bib-Davronov2022PCAM" hidden>@article{Davronov2022PCAM,
+  author    = {Davronov, J.R.},
+  title     = {{On a discrete system of Wiener--Hopf type}},
+  journal   = {Problems of Computational and Applied Mathematics},
+  year      = {2022},
+  number    = {5/1(44)},
+  pages     = {84--92},
+  language  = {russian}
+}</pre></li><li>Boltaev A.K., <b>Davronov J.R.</b> “A discrete analogue of the operator \(\frac{d^4}{dx^4}+1\) and its properties.” <em>Bulletin of the Institute of Mathematics</em>, No. 5 (2022), 41–49. <div class="plinks"><button type="button" class="bib" data-key="Boltaev2022BIM">BibTeX</button></div><pre class="bibtex" id="bib-Boltaev2022BIM" hidden>@article{Boltaev2022BIM,
+  author    = {Boltaev, A.K. and Davronov, J.R.},
+  title     = {{A discrete analogue of the operator $\frac{d^4}{dx^4}+1$ and its properties}},
+  journal   = {Bulletin of the Institute of Mathematics},
+  year      = {2022},
+  number    = {5},
+  pages     = {41--49}
+}</pre></li><li>Boltaev A.K., <b>Davronov J.R.</b> “Coefficients of the optimal quadrature formula in the sense of Sard in the Sobolev space \(L_2^{(1,0)}(0,1)\).” <em>Bulletin of the Institute of Mathematics</em>, No. 5 (2021), 40–49. <span class="muted">(o‘zbek tilida)</span> <div class="plinks"><button type="button" class="bib" data-key="Boltaev2021BIM">BibTeX</button></div><pre class="bibtex" id="bib-Boltaev2021BIM" hidden>@article{Boltaev2021BIM,
+  author    = {Boltaev, A.K. and Davronov, J.R.},
+  title     = {{Coefficients of the optimal quadrature formula in the sense of Sard in the Sobolev space $L_2^{(1,0)}(0,1)$}},
+  journal   = {Bulletin of the Institute of Mathematics},
+  year      = {2021},
+  number    = {5},
+  pages     = {40--49},
+  language  = {uzbek}
+}</pre></li><li>Babaev S.S., Mamatova N.H., <b>Davronov J.R.</b> “On an optimal interpolation formula in the space \(W_{2,\sigma}^{(1,0)}\).” <em>Bulletin of the Institute of Mathematics</em>, No. 4 (2020), 1–12. <div class="plinks"><button type="button" class="bib" data-key="Babaev2020BIM">BibTeX</button></div><pre class="bibtex" id="bib-Babaev2020BIM" hidden>@article{Babaev2020BIM,
+  author    = {Babaev, S.S. and Mamatova, N.H. and Davronov, J.R.},
+  title     = {{On an optimal interpolation formula in the space $W_{2,\sigma}^{(1,0)}$}},
+  journal   = {Bulletin of the Institute of Mathematics},
+  year      = {2020},
+  number    = {4},
+  pages     = {1--12}
+}</pre></li><li><b>Davronov J.R.</b> “The idea of the Galerkin method.” <em>Vestnik Nauki i Obrazovaniya</em> (2020), 6–9. <span class="muted">(rus tilida)</span> <div class="plinks"><button type="button" class="bib" data-key="Davronov2020VNO">BibTeX</button></div><pre class="bibtex" id="bib-Davronov2020VNO" hidden>@article{Davronov2020VNO,
+  author    = {Davronov, J.R.},
+  title     = {{The idea of the Galerkin method}},
+  journal   = {Vestnik Nauki i Obrazovaniya},
+  year      = {2020},
+  pages     = {6--9},
+  language  = {russian}
+}</pre></li></ol>
+  <h3 class="sub">Konferensiya materiallari (Scopus) <span class="count">3</span></h3>
+  <ol class="pubs"><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “Construction of the optimal quadrature formula in the \(L_2^{(2,0)}(0,1)\) space by Sobolev’s method.” <em>AIP Conference Proceedings</em>, 3004, 060039 (2024). <span class="tag">Scopus</span><div class="plinks"><a href="https://doi.org/10.1063/5.0199831" target="_blank" rel="noopener">DOI</a> <button type="button" class="bib" data-key="Shadimetov2024AIP">BibTeX</button></div><pre class="bibtex" id="bib-Shadimetov2024AIP" hidden>@inproceedings{Shadimetov2024AIP,
+  author    = {Shadimetov, Kh.M. and Davronov, J.R.},
+  title     = {{Construction of the optimal quadrature formula in the $L_2^{(2,0)}(0,1)$ space by Sobolev's method}},
+  booktitle = {AIP Conference Proceedings},
+  year      = {2024},
+  volume    = {3004},
+  pages     = {060039},
+  doi       = {10.1063/5.0199831}
+}</pre></li><li>Babaev S.S., <b>Davronov J.R.</b>, Mirzakulov J., Mirzaeva G., Amonova N. “Constructing basis functions in the \(W_2^{(1,0)}\) space for the finite element method for 1D two-point boundary-value problems.” <em>AIP Conference Proceedings</em>, 3004, 060019 (2024). <span class="tag">Scopus</span><div class="plinks"><a href="https://doi.org/10.1063/5.0199590" target="_blank" rel="noopener">DOI</a> <button type="button" class="bib" data-key="Babaev2024AIP">BibTeX</button></div><pre class="bibtex" id="bib-Babaev2024AIP" hidden>@inproceedings{Babaev2024AIP,
+  author    = {Babaev, S.S. and Davronov, J.R. and Mirzakulov, J. and Mirzaeva, G. and Amonova, N.},
+  title     = {{Constructing basis functions in the $W_2^{(1,0)}$ space for the finite element method for 1D two-point boundary-value problems}},
+  booktitle = {AIP Conference Proceedings},
+  year      = {2024},
+  volume    = {3004},
+  pages     = {060019},
+  doi       = {10.1063/5.0199590}
+}</pre></li><li>Babaev S.S., <b>Davronov J.R.</b>, Abdullaev A., Polvonov S. “Optimal interpolation formulas exact for trigonometric functions.” <em>AIP Conference Proceedings</em>, 2781, 020064 (2023). <span class="tag">Scopus</span><div class="plinks"><a href="https://doi.org/10.1063/5.0144754" target="_blank" rel="noopener">DOI</a> <button type="button" class="bib" data-key="Babaev2023AIP">BibTeX</button></div><pre class="bibtex" id="bib-Babaev2023AIP" hidden>@inproceedings{Babaev2023AIP,
+  author    = {Babaev, S.S. and Davronov, J.R. and Abdullaev, A. and Polvonov, S.},
+  title     = {{Optimal interpolation formulas exact for trigonometric functions}},
+  booktitle = {AIP Conference Proceedings},
+  year      = {2023},
+  volume    = {2781},
+  pages     = {020064},
+  doi       = {10.1063/5.0144754}
+}</pre></li></ol>
   <details>
-    <summary>Boshqa jurnal maqolalari (7)</summary>
-    <ol class="pubs" start="7" style="margin-top:12px"><li><b>Davronov J.R.</b> “The extremal function of the optimal interpolation formula in the L<sub>2</sub><sup>(1,0)</sup>(0,1) space.” <em>Scientific Reports of Bukhara State University</em>, No. 9 (2026), 65–69. (o‘zbek tilida)</li><li><b>Davronov J.R.</b> “A discrete analogue of an eighth-order differential operator.” <em>Problems of Computational and Applied Mathematics</em>, No. 2(48) (2023), 100–108. (rus tilida)</li><li><b>Davronov J.R.</b> “On a discrete system of Wiener–Hopf type.” <em>Problems of Computational and Applied Mathematics</em>, No. 5/1(44) (2022), 84–92. (rus tilida)</li><li>Boltaev A.K., <b>Davronov J.R.</b> “A discrete analogue of the operator d⁴/dx⁴ + 1 and its properties.” <em>Bulletin of the Institute of Mathematics</em>, No. 5 (2022), 41–49.</li><li>Boltaev A.K., <b>Davronov J.R.</b> “Coefficients of the optimal quadrature formula in the sense of Sard in the Sobolev space L<sub>2</sub><sup>(1,0)</sup>(0,1).” <em>Bulletin of the Institute of Mathematics</em>, No. 5 (2021), 40–49. (o‘zbek tilida)</li><li>Babaev S.S., Mamatova N.H., <b>Davronov J.R.</b> “On an optimal interpolation formula in the space W<sub>2,σ</sub><sup>(1,0)</sup>.” <em>Bulletin of the Institute of Mathematics</em>, No. 4 (2020), 1–12.</li><li><b>Davronov J.R.</b> “The idea of the Galerkin method.” <em>Vestnik Nauki i Obrazovaniya</em>, 2020, 6–9. (rus tilida)</li></ol>
+    <summary>Konferensiya tezislari (16)</summary>
+    <ol class="pubs" style="margin-top:12px"><li><b>Davronov J.R.</b> “A discrete analogue of a higher-order differential operator.” International Scientific Conference “Modern Problems of Differential Equations and Their Applications,” Part 2, Tashkent, Uzbekistan, 23–25 November 2023, pp. 135–136. <span class="muted">(o‘zbek tilida)</span></li><li><b>Davronov J.R.</b> “Properties of a discrete analogue.” Abstracts of the VII World Congress of Turkic World Mathematicians (TWMS Congress-2023), p. 414.</li><li><b>Davronov J.R.</b> “The discrete analogue \(D_m[\beta]\) of the differential operator \(\frac{d^{2m}}{dx^{2m}}+1\).” International Scientific and Practical Conference “Actual Problems of Mathematical Modeling and Information Technology,” Nukus, Uzbekistan, 2–3 May 2023, pp. 49–50. <span class="muted">(o‘zbek tilida)</span></li><li><b>Davronov J.R.</b>, Alikulov A.B. “The Riesz element of a quadrature formula in the sense of Sard.” Republican Scientific-Practical Conference “Actual Problems of Algebra and Analysis,” Part 1, Termez State University &amp; V.I. Romanovskiy Institute of Mathematics, Termez, Uzbekistan, 18–19 November 2022. <span class="muted">(rus tilida)</span></li><li>Boltaev A.K., <b>Davronov J.R.</b> “A system for finding the optimal coefficients of quadrature formulas in the Sobolev space.” Uzbekistan–Malaysia International Conference “Computational Models and Technologies” (CMT 2022), Tashkent, Uzbekistan, 16–17 September 2022. <span class="muted">(rus tilida)</span></li><li><b>Davronov J.R.</b> “Coefficients of the optimal quadrature formula in the sense of Sard in the space \(L_2^{(2,0)}(0,1)\).” International Scientific-Practical Conference “Modern Problems of Applied Mathematics and Information Technologies,” Bukhara, Uzbekistan, 11–12 May 2022. <span class="muted">(o‘zbek tilida)</span></li><li><b>Davronov J.R.</b> “The extremal function of an optimal quadrature formula.” Republican Scientific-Practical Conference “Theoretical Foundations and Applied Problems of Modern Mathematics,” Vol. II, Andijan, Uzbekistan, 28 March 2022, pp. 177–179. <span class="muted">(o‘zbek tilida)</span></li><li><b>Davronov J.R.</b> “Properties of the discrete analogue of a differential operator.” VII International Scientific Conference “Modern Problems of Applied Mathematics and Information Technologies – Al-Khwarizmi 2021,” Fergana, Uzbekistan, 15–17 November 2021.</li><li>Shadimetov Kh.M., <b>Davronov J.R.</b> “The discrete analogue \(D_2[\beta]\) of the differential operator \(\frac{d^4}{dx^4}+1\).” Republican Scientific Conference with International Participation “Differential Equations and Related Problems of Analysis,” Bukhara, Uzbekistan, 4–5 November 2021. <span class="muted">(o‘zbek tilida)</span></li><li><b>Davronov J.R.</b> “On the solution of the first half of the main problem of the theory of quadrature formulas in the Sobolev space.” International Scientific-Practical Conference “Modern Problems of Applied Mathematics and Information Technologies,” Bukhara, Uzbekistan, 15 April 2021, p. 208. <span class="muted">(rus tilida)</span></li><li>Babaev S.S., <b>Davronov J.R.</b> “An optimal approximation formula in the \(W_{2,\sigma}^{(1,0)}\) space.” Republican Online Conference of Young Scientists “Modern Problems of Mathematics and Applied Mathematics,” 21 May 2020.</li><li>Babaev S.S., <b>Davronov J.R.</b> “Construction of a discrete analogue of the differential operator \(\frac{d^2}{dx^2}-\sigma^2\).” Republican Online Scientific-Practical Conference “Actual Problems of Mathematics, Physics and Information Technologies,” Bukhara, Uzbekistan, 15 April 2020, p. 155. <span class="muted">(o‘zbek tilida)</span></li><li>Babaev S.S., <b>Davronov J.R.</b>, Khayriev U.N. “The extremal function of an interpolation formula in the \(W_{2,\sigma}^{(1,0)}\) space.” Ibid., Bukhara, Uzbekistan, 15 April 2020, pp. 155–156. <span class="muted">(o‘zbek tilida)</span></li><li>Babaev S.S., Mamatova N.H., <b>Davronov J.R.</b> “Approximate solution of boundary-value problems for elliptic differential equations by the Rayleigh–Ritz method.” Ibid., Bukhara, Uzbekistan, 15 April 2020, p. 154.</li><li>Babaev S.S., <b>Davronov J.R.</b> “An optimal interpolation formula in the \(W_{2,\sigma}^{(1,0)}\) space.” Conference “Modern Problems of Differential Equations and Related Branches of Mathematics,” Fergana, Uzbekistan, 12–13 March 2020, pp. 264–265.</li><li>Akhmedov D.M., Mamatova N.H., <b>Davronov J.R.</b> “Optimization of numerical integration formulas with derivatives in the \(L_2^{(m)}(0,1)\) space.” Republican Scientific Conference “New Results in Mathematics and Their Applications,” Samarkand State University, Samarkand, Uzbekistan, 14–15 May 2018, p. 132. <span class="muted">(rus tilida)</span></li></ol>
   </details>
-  <p class="muted" style="margin-top:14px">Bundan tashqari, 16 ta konferensiya tezisi (2018–2023), jumladan, Turkiy dunyo matematiklarining VII Jahon kongressi (TWMS 2023). To‘liq ro‘yxat so‘rov bo‘yicha taqdim etiladi.</p>
 </section>
 
 <section id="skills">
@@ -159,5 +283,20 @@
 
 <footer>© 2026 Javlon R. Davronov · Oxirgi yangilanish: 2026-yil dekabr</footer>
 </div>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button.bib');
+  if (!b) return;
+  var pre = document.getElementById('bib-' + b.dataset.key);
+  pre.hidden = !pre.hidden;
+  var txt = pre.textContent;
+  try {
+    navigator.clipboard.writeText(txt).then(function () {
+      var old = b.textContent; b.textContent = 'Nusxalandi ✓';
+      setTimeout(function () { b.textContent = old; }, 1500);
+    }).catch(function () {});
+  } catch (err) {}
+});
+</script>
 </body>
 </html>
