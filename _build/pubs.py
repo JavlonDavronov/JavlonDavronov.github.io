@@ -1,6 +1,9 @@
 """Publication data, HTML rendering (with MathJax math) and BibTeX export."""
 import html, re
 
+# Google Scholar metrics cannot be fetched automatically; update by hand when they change.
+METRICS = dict(citations="59", h_index="4", scopus_h="3", wos_h="2")
+
 # Math is written as $...$ in titles: rendered by MathJax as \( \) in HTML, kept as $ $ in BibTeX.
 JOURNALS = [
     dict(key="Shadimetov2024JIA", type="article",
@@ -183,12 +186,12 @@ def item_html(p, T):
             f'<pre class="bibtex" id="bib-{p["key"]}" hidden>{bib}</pre></li>')
 
 
-def abstract_html(a, T):
+def abstract_html(a, T, plain=False):
     authors, title, event, lang = a
     note = f' <span class="muted">{T["in_" + lang]}</span>' if lang else ""
     names = ", ".join(bold_me(x) for x in authors)
     sep = " " if authors[-1].endswith(".") else ". "
-    return f'<li>{names}{sep}“{math_html(title)}.” {event}{note}</li>'
+    return f'<li>{names}{sep}“{(math_plain if plain else math_html)(title)}.” {event}{note}</li>'
 
 
 def section(T):
@@ -248,3 +251,30 @@ CSS = """
   pre.bibtex{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;margin:8px 0 0}
   .cvbtn{margin-top:14px}
 """
+
+
+def counts():
+    """(peer-reviewed publications, conference abstracts, Scopus-indexed items)."""
+    peer = JOURNALS + PROCEEDINGS
+    return len(peer), len(ABSTRACTS), sum(1 for x in peer if "Scopus" in x["tags"])
+
+
+def _tex_plain(t):
+    t = t.replace("\\sigma", "σ").replace("\\beta", "β")
+    t = re.sub(r"\\frac\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", r"\1/\2", t)
+    for op, tag in (("_", "sub"), ("^", "sup")):
+        t = re.sub(r"\%s\{([^{}]*)\}" % op, r"<%s>\1</%s>" % (tag, tag), t)
+        t = re.sub(r"\%s(\w)" % op, r"<%s>\1</%s>" % (tag, tag), t)
+    return t
+
+
+def math_plain(s):
+    """$...$ -> HTML sub/sup (for the PDF, which must not depend on MathJax)."""
+    parts = re.split(r"(\$[^$]+\$)", s)
+    out = []
+    for p in parts:
+        if p.startswith("$") and p.endswith("$") and len(p) > 1:
+            out.append(_tex_plain(html.escape(p[1:-1], quote=False)))
+        else:
+            out.append(html.escape(p.replace("--", "–").replace("'", "’"), quote=False))
+    return "".join(out)

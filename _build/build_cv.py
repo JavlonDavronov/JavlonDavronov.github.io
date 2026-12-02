@@ -1,7 +1,9 @@
 """Generate the trilingual CV site: index.html (EN), uz.html (UZ), ru.html (RU)."""
 import sys, os
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "."
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Default output: the site root, one level above this _build folder.
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 EMAIL = "javlondavronov77@gmail.com"
 LINKS = [
@@ -24,6 +26,7 @@ def tags(*t):
     return "".join(f'<span class="tag">{x}</span>' for x in t)
 
 import pubs
+import cvpdf
 
 EN = dict(
     lang="en", file="index.html",
@@ -38,7 +41,7 @@ EN = dict(
     h_teach="Teaching", h_mob="International Mobility &amp; Awards", h_pubs="Publications",
     h_skills="Skills &amp; Languages", h_refs="References",
     profile=[
-        "Computational mathematician (PhD, 2025) specializing in the theory of optimal quadrature and interpolation formulas in Sobolev and Hilbert spaces. Author of 13 peer-reviewed publications — including a Q1 article in the <em>Journal of Inequalities and Applications</em> and five Scopus-indexed papers — and 16 conference contributions. Developed a constructive framework of discrete analogues of high-order differential operators that yields explicit optimal quadrature coefficients.",
+        "Computational mathematician (PhD, 2025) specializing in the theory of optimal quadrature and interpolation formulas in Sobolev and Hilbert spaces. Author of {NP} peer-reviewed publications — including a Q1 article in the <em>Journal of Inequalities and Applications</em> and {NS} Scopus-indexed papers — and {NA} conference contributions. Developed a constructive framework of discrete analogues of high-order differential operators that yields explicit optimal quadrature coefficients.",
         "Currently Acting Associate Professor at Tashkent International University, designing undergraduate mathematics courses and LaTeX-based teaching materials. Recipient of the Academician T.A. Sarymsakov Scholarship (2024) and an Orhun Exchange Program academic staff mobility (Istanbul Ticaret University, Türkiye, 2025).",
     ],
     ids="Scopus h-index 3 · Web of Science h-index 2 · Scopus Author ID 58451434500",
@@ -102,7 +105,7 @@ UZ = dict(
     h_teach="O‘qitish", h_mob="Xalqaro akademik mobillik va mukofotlar", h_pubs="Nashrlar",
     h_skills="Ko‘nikmalar va tillar", h_refs="Tavsiyanomalar",
     profile=[
-        "Sobolev va Hilbert fazolarida optimal kvadratur va interpolyatsion formulalar nazariyasi bo‘yicha ixtisoslashgan hisoblash matematigi (PhD, 2025). 13 ta taqrizli ilmiy maqola muallifi — jumladan, <em>Journal of Inequalities and Applications</em> (Q1) jurnalidagi maqola va Scopus bazasidagi beshta maqola — hamda 16 ta konferensiya tezisi muallifi. Yuqori tartibli differensial operatorlarning diskret analoglarini qurishning konstruktiv usulini ishlab chiqqan; bu usul optimal kvadratur formulalar koeffitsiyentlarini oshkor ko‘rinishda topish imkonini beradi.",
+        "Sobolev va Hilbert fazolarida optimal kvadratur va interpolyatsion formulalar nazariyasi bo‘yicha ixtisoslashgan hisoblash matematigi (PhD, 2025). {NP} ta taqrizli ilmiy maqola muallifi — jumladan, <em>Journal of Inequalities and Applications</em> (Q1) jurnalidagi maqola va Scopus bazasidagi {NS} ta maqola — hamda {NA} ta konferensiya tezisi muallifi. Yuqori tartibli differensial operatorlarning diskret analoglarini qurishning konstruktiv usulini ishlab chiqqan; bu usul optimal kvadratur formulalar koeffitsiyentlarini oshkor ko‘rinishda topish imkonini beradi.",
         "Hozirda Toshkent xalqaro universitetida dotsent vazifasini bajaruvchi: bakalavriat uchun matematika kurslari va LaTeX asosidagi o‘quv materiallarini ishlab chiqadi. Akademik T.A. Sarimsoqov nomidagi stipendiya (2024) sohibi va Orhun almashinuv dasturi doirasida akademik mobillik ishtirokchisi (Istanbul Ticaret universiteti, Turkiya, 2025).",
     ],
     ids="Scopus h-indeks 3 · Web of Science h-indeks 2 · Scopus Author ID 58451434500",
@@ -166,7 +169,7 @@ RU = dict(
     h_teach="Преподавание", h_mob="Международная мобильность и награды", h_pubs="Публикации",
     h_skills="Навыки и языки", h_refs="Рекомендации",
     profile=[
-        "Специалист в области вычислительной математики (PhD, 2025), занимающийся теорией оптимальных квадратурных и интерполяционных формул в пространствах Соболева и Гильберта. Автор 13 рецензируемых публикаций — в том числе статьи в журнале <em>Journal of Inequalities and Applications</em> (Q1) и пяти статей, индексируемых в Scopus, — а также 16 тезисов конференций. Разработал конструктивный метод построения дискретных аналогов дифференциальных операторов высокого порядка, позволяющий находить коэффициенты оптимальных квадратурных формул в явном виде.",
+        "Специалист в области вычислительной математики (PhD, 2025), занимающийся теорией оптимальных квадратурных и интерполяционных формул в пространствах Соболева и Гильберта. Автор {NP} рецензируемых публикаций — в том числе статьи в журнале <em>Journal of Inequalities and Applications</em> (Q1) и статей, индексируемых в Scopus (всего {NS}), — а также {NA} тезисов конференций. Разработал конструктивный метод построения дискретных аналогов дифференциальных операторов высокого порядка, позволяющий находить коэффициенты оптимальных квадратурных формул в явном виде.",
         "В настоящее время — исполняющий обязанности доцента Ташкентского международного университета: разрабатывает курсы математики для бакалавриата и учебные материалы в LaTeX. Стипендиат имени академика Т.А. Сарымсакова (2024), участник академической мобильности по программе обмена Orhun (Istanbul Ticaret University, Турция, 2025).",
     ],
     ids="Индекс Хирша Scopus 3 · Web of Science 2 · Scopus Author ID 58451434500",
@@ -266,11 +269,12 @@ def items(rows):
     return "\n".join(out)
 
 def page(T):
+    NP, NA, NS = pubs.counts()
     alts = "\n".join(f'<link rel="alternate" hreflang="{c}" href="https://javlondavronov.github.io/{d["file"].replace("index.html","")}">' for c, _, d in LANGS)
     ON = ' class="on" aria-current="page"'
     switch = "".join(f'<a href="{d["file"]}" hreflang="{c}" lang="{c}"{ON if d is T else ""}>{label}</a>' for c, label, d in LANGS)
     links = f'<a href="mailto:{EMAIL}">✉ {EMAIL}</a>' + "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in LINKS)
-    stats = "".join(f'<div class="stat"><b>{n}</b><span>{l}</span></div>' for n, l in zip(["13", "59", "4", "16"], T["stats"]))
+    stats = "".join(f'<div class="stat"><b>{n}</b><span>{l}</span></div>' for n, l in zip([str(NP), pubs.METRICS["citations"], pubs.METRICS["h_index"], str(NA)], T["stats"]))
     ids_ = ["about", "research", "education", "experience", "teaching", "publications", "skills"]
     nav = "".join(f'<a href="#{i}">{l}</a>' for i, l in zip(ids_, T["nav"]))
     skills = "<br>\n     ".join(f"<b>{k}:</b> {v}" for k, v in T["skills"])
@@ -306,7 +310,7 @@ def page(T):
 
 <section id="about">
   <h2>{T['h_profile']}</h2>
-  {''.join(f'<p>{p}</p>' for p in T['profile'])}
+  {''.join(f'<p>{p.format(NP=NP, NA=NA, NS=NS)}</p>' for p in T['profile'])}
   <p class="muted">{T['ids']}<br>
   ORCID <a href="https://orcid.org/0000-0002-5544-6662" target="_blank" rel="noopener">0000-0002-5544-6662</a> · Web of Science ResearcherID <a href="https://www.webofscience.com/wos/author/record/LTE-2012-2024" target="_blank" rel="noopener">LTE-2012-2024</a></p>
 </section>
@@ -362,3 +366,5 @@ for _, _, T in LANGS:
     print("wrote", T["file"])
 open(os.path.join(OUT,"publications.bib"),"w",encoding="utf-8").write(pubs.all_bib())
 print("wrote publications.bib")
+if "--no-pdf" not in sys.argv:
+    cvpdf.build_pdf(EN, OUT)
