@@ -1,0 +1,193 @@
+# Pages CMS — admin panel sozlamasi (https://app.pagescms.org)
+# Har bir saqlash GitHub'ga commit bo'ladi; .github/workflows/build.yml saytni 1–2 daqiqada qayta yasaydi.
+
+media:
+  input: files
+  output: /files
+
+content:
+  # ───────────────────────── NASHRLAR ─────────────────────────
+  - name: publications
+    label: "📚 Nashrlar (maqolalar, tezislar, guvohnomalar)"
+    type: file
+    path: _content/publications.yml
+    fields:
+      - name: journals
+        label: Jurnal maqolalari
+        description: "Eng yangisi tepada bo‘lsin. Formula uchun $...$ ishlating, masalan $L_2^{(2,0)}(0,1)$"
+        type: object
+        list:
+          collapsible: true
+        fields: &pubfields
+          - { name: title, label: "Maqola nomi", type: string, required: true }
+          - name: authors
+            label: Mualliflar
+            description: "Har bir muallif alohida qatorda, masalan: Shadimetov Kh.M. / Davronov J.R."
+            type: string
+            list: true
+          - { name: venue, label: "Jurnal / to‘plam nomi", type: string, required: true }
+          - { name: year, label: Yil, type: number, required: true }
+          - { name: volume, label: "Tom (volume)", type: string }
+          - { name: number, label: "Son (issue)", type: string }
+          - { name: pages, label: "Betlar (masalan 120-128) yoki maqola raqami", type: string }
+          - { name: doi, label: "DOI (masalan 10.1186/s13660-024-03111-7)", type: string }
+          - name: tags
+            label: Indeks / kvartil
+            type: select
+            options:
+              multiple: true
+              values: [Q1, Q2, Q3, Q4, Scopus, WoS]
+          - name: lang
+            label: Maqola tili
+            type: select
+            default: en
+            options:
+              values:
+                - { value: en, label: Inglizcha }
+                - { value: uz, label: O‘zbekcha }
+                - { value: ru, label: Ruscha }
+          - { name: key, label: "BibTeX kaliti (bo‘sh qoldirsangiz o‘zi yaratiladi)", type: string }
+      - name: proceedings
+        label: "Konferensiya materiallari (Scopus, masalan AIP)"
+        type: object
+        list:
+          collapsible: true
+        fields: *pubfields
+      - name: certificates
+        label: Dasturiy guvohnomalar (DGU)
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: title, label: "Nomi (asl tilda)", type: string, required: true }
+          - { name: title_en, label: "Nomi inglizcha (EN/RU sahifalar uchun)", type: string }
+          - { name: authors, label: Mualliflar, type: string, list: true }
+          - { name: number, label: "Raqami (masalan DGU 46017)", type: string }
+          - { name: year, label: Yil, type: string }
+      - name: abstracts
+        label: Konferensiya tezislari
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: title, label: "Tezis nomi", type: string, required: true }
+          - { name: authors, label: Mualliflar, type: string, list: true }
+          - { name: event, label: "Konferensiya, shahar, sana, betlar", type: text }
+          - name: lang
+            label: Tezis tili
+            type: select
+            default: en
+            options:
+              values:
+                - { value: en, label: Inglizcha }
+                - { value: uz, label: O‘zbekcha }
+                - { value: ru, label: Ruscha }
+
+  # ───────────────────────── SAHIFA MATNLARI ─────────────────────────
+  - name: text_uz
+    label: "🇺🇿 Sahifa matnlari — O‘zbekcha"
+    type: file
+    path: _content/uz.yml
+    fields: &langfields
+      - { name: name, label: "Ism-familiya", type: string }
+      - { name: role, label: "Lavozim (sarlavha ostida). <br> — yangi qator", type: string }
+      - { name: title, label: "Brauzer sarlavhasi", type: string }
+      - { name: description, label: "Qidiruv tizimlari uchun qisqa tavsif", type: text }
+      - name: profile
+        label: Profil (paragraflar)
+        description: "{NP} — maqolalar soni, {NA} — tezislar soni, {NS} — Scopus maqolalar soni (avtomatik qo‘yiladi). <em>…</em> — kursiv"
+        type: text
+        list: true
+      - { name: ids_line, label: "Profil ostidagi indekslar qatori", type: string }
+      - { name: research, label: "Ilmiy qiziqishlar", type: string, list: true }
+      - name: education
+        label: Ta’lim
+        type: object
+        list: { collapsible: true }
+        fields: &rowfields
+          - { name: title, label: Nomi, type: string }
+          - { name: date, label: Sana, type: string }
+          - { name: where, label: "Joyi / tashkilot", type: string }
+          - { name: bullets, label: "Qo‘shimcha bandlar", type: text, list: true }
+      - name: experience
+        label: Ish tajribasi
+        type: object
+        list: { collapsible: true }
+        fields: *rowfields
+      - { name: teaching, label: "O‘qitish (har bir universitet alohida qator)", type: text, list: true }
+      - name: mobility
+        label: Xalqaro mobillik va mukofotlar
+        type: object
+        list: { collapsible: true }
+        fields: *rowfields
+      - name: skills
+        label: Ko‘nikmalar
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Sarlavha, type: string }
+          - { name: text, label: Matn, type: text }
+      - { name: references, label: Tavsiyanoma, type: string }
+      - { name: references_more, label: "Tavsiyanoma (qo‘shimcha qator)", type: string }
+      - { name: footer, label: "Pastki yozuv", type: string }
+      - name: ui
+        label: "Interfeys yozuvlari (bo‘lim sarlavhalari, tugmalar)"
+        type: object
+        fields:
+          - { name: stats, label: "Statistika yozuvlari (4 ta)", type: string, list: true }
+          - { name: nav, label: "Menyu (7 ta)", type: string, list: true }
+          - { name: h_profile, label: "Sarlavha: Profil", type: string }
+          - { name: h_research, label: "Sarlavha: Ilmiy qiziqishlar", type: string }
+          - { name: h_edu, label: "Sarlavha: Ta’lim", type: string }
+          - { name: h_exp, label: "Sarlavha: Tajriba", type: string }
+          - { name: h_teach, label: "Sarlavha: O‘qitish", type: string }
+          - { name: h_mob, label: "Sarlavha: Mobillik", type: string }
+          - { name: h_pubs, label: "Sarlavha: Nashrlar", type: string }
+          - { name: h_skills, label: "Sarlavha: Ko‘nikmalar", type: string }
+          - { name: h_refs, label: "Sarlavha: Tavsiyanomalar", type: string }
+          - { name: h_journals, label: "Sarlavha: Jurnal maqolalari", type: string }
+          - { name: h_procs, label: "Sarlavha: Konferensiya materiallari", type: string }
+          - { name: h_certs, label: "Sarlavha: Guvohnomalar", type: string }
+          - { name: h_abstracts, label: "Sarlavha: Tezislar", type: string }
+          - { name: bib_all, label: "Tugma: BibTeX yuklab olish", type: string }
+          - { name: cv_pdf, label: "Tugma: CV (PDF)", type: string }
+          - { name: form34, label: "Tugma: 3.4-shakl", type: string }
+          - { name: copied, label: "Yozuv: Nusxalandi", type: string }
+          - { name: cert_label, label: "Guvohnoma turi yozuvi", type: string }
+          - { name: in_uz, label: "Belgi: o‘zbek tilida", type: string }
+          - { name: in_ru, label: "Belgi: rus tilida", type: string }
+  - name: text_en
+    label: "🇬🇧 Page texts — English"
+    type: file
+    path: _content/en.yml
+    fields: *langfields
+  - name: text_ru
+    label: "🇷🇺 Тексты страницы — Русский"
+    type: file
+    path: _content/ru.yml
+    fields: *langfields
+
+  # ───────────────────────── SOZLAMALAR ─────────────────────────
+  - name: settings
+    label: "⚙️ Sozlamalar (rasm, fayllar, havolalar, ko‘rsatkichlar)"
+    type: file
+    path: _content/settings.yml
+    fields:
+      - { name: email, label: Email, type: string }
+      - { name: photo, label: "Rasm (profil surati)", type: image }
+      - { name: form34, label: "3.4-shakl (Word fayl)", type: file }
+      - name: links
+        label: "Havolalar (ORCID, Scopus, ...)"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Nomi, type: string }
+          - { name: url, label: Havola, type: string }
+      - name: metrics
+        label: "Ko‘rsatkichlar (Google Scholar / Scopus / WoS)"
+        type: object
+        fields:
+          - { name: citations, label: "Google Scholar iqtiboslari", type: string }
+          - { name: h_index, label: "Google Scholar h-indeks", type: string }
+          - { name: scopus_h, label: "Scopus h-indeks", type: string }
+          - { name: wos_h, label: "Web of Science h-indeks", type: string }

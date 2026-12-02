@@ -1,0 +1,128 @@
+# Sayt matnlari (en). Admin panel: app.pagescms.org
+name: Javlon R. Davronov, PhD
+role: >-
+  Acting Associate Professor of Mathematics · Tashkent International University<br>Tashkent, Uzbekistan
+title: Javlon R. Davronov, PhD — Mathematician
+description: >-
+  Javlon R. Davronov, PhD — Acting Associate Professor of Mathematics, Tashkent International University. Optimal quadrature and interpolation formulas.
+profile:
+- >-
+  Computational mathematician (PhD, 2025) specializing in the theory of optimal quadrature and interpolation formulas in Sobolev and Hilbert spaces. Author of {NP} peer-reviewed publications — including a Q1 article in the <em>Journal of Inequalities and Applications</em> and {NS} Scopus-indexed papers — and {NA} conference contributions. Developed a constructive framework of discrete analogues of high-order differential operators that yields explicit optimal quadrature coefficients.
+- >-
+  Currently Acting Associate Professor at Tashkent International University, designing undergraduate mathematics courses and LaTeX-based teaching materials. Recipient of the Academician T.A. Sarymsakov Scholarship (2024) and an Orhun Exchange Program academic staff mobility (Istanbul Ticaret University, Türkiye, 2025).
+ids_line: Scopus h-index 3 · Web of Science h-index 2 · Scopus Author ID 58451434500
+research:
+- >-
+  Optimal quadrature and interpolation formulas in Sobolev and Hilbert spaces (Sobolev’s method, Sard’s problem)
+- Discrete analogues of high-order differential operators and their applications
+- Approximate computation of fractional-order integrals
+- Fourier integrals and mathematical foundations of computed tomography
+- Functional-analytic methods in numerical analysis; Hilbert space theory
+education:
+- title: PhD in Physical and Mathematical Sciences
+  date: '2025'
+  where: >-
+    Computational and Discrete Mathematics (01.01.03) · National University of Uzbekistan, Tashkent · conferred 24 September 2025
+  bullets:
+  - >-
+    Dissertation: “Optimal Algorithms of Approximate Integration Exact for the Fundamental Solution of Higher-Order Differential Operators”
+  - >-
+    Doctoral research at V.I. Romanovskiy Institute of Mathematics, Academy of Sciences of Uzbekistan (2022–2024)
+  - 'Advisor: Prof. Kh.M. Shadimetov'
+- title: MSc in Mathematics
+  date: 2018 – 2020
+  where: Bukhara State University, Bukhara, Uzbekistan
+  bullets: []
+- title: BSc in Mathematics
+  date: 2014 – 2018
+  where: Bukhara State University, Bukhara, Uzbekistan
+  bullets: []
+experience:
+- title: Acting Associate Professor
+  date: Feb 2025 – Present
+  where: Department of Exact Sciences and Digital Technologies, Tashkent International University
+  bullets:
+  - >-
+    Teach six undergraduate courses: Calculus I &amp; II, Linear Algebra, Discrete Structures, Differential Equations, and Mathematics for Economists.
+  - Design syllabi, lecture notes, and problem sets in LaTeX.
+- title: Lecturer
+  date: 2024 – Feb 2025
+  where: Department of Exact Sciences and Digital Technologies, Tashkent International University
+  bullets: []
+- title: Doctoral Researcher (PhD Candidate)
+  date: 2022 – 2024
+  where: V.I. Romanovskiy Institute of Mathematics, Academy of Sciences of Uzbekistan
+  bullets:
+  - >-
+    Developed discrete analogues of high-order differential operators and applied them to construct optimal quadrature formulas (<em>Journal of Inequalities and Applications</em>, Q1).
+  - >-
+    Performed symbolic and numerical computations in Maple to derive and verify optimal coefficients.
+- title: Research Intern
+  date: 2021 – 2022
+  where: V.I. Romanovskiy Institute of Mathematics, Academy of Sciences of Uzbekistan
+  bullets: []
+- title: Instructor
+  date: '2020'
+  where: Bukhara State University, Bukhara, Uzbekistan
+  bullets: []
+teaching:
+- >-
+  <b>Tashkent International University</b> (2024 – present): Calculus I; Calculus II; Linear Algebra; Discrete Structures; Differential Equations; Mathematics for Economists
+- '<b>Bukhara State University</b> (2020): Mathematical Analysis; Linear Algebra'
+mobility:
+- title: Orhun Exchange Program — Academic Staff Mobility
+  date: 2–9 Nov 2025
+  where: Istanbul Ticaret University, Istanbul, Türkiye
+  bullets:
+  - >-
+    Co-delivered a 6-hour professional development seminar for university faculty as visiting academic staff.
+- title: Academician T.A. Sarymsakov Scholarship — Winner
+  date: Jan 2024
+  where: >-
+    Foundation for the Support of Mathematics Science and Education, V.I. Romanovskiy Institute of Mathematics
+  bullets: []
+skills:
+- label: Computational
+  text: Maple (symbolic and numerical computation, verification of optimal coefficients)
+- label: Scientific typesetting
+  text: LaTeX (research papers, course materials)
+- label: Languages
+  text: >-
+    Uzbek (native) · English (intermediate; academic reading and writing) · Turkish (intermediate)
+references: Prof. Kh.M. Shadimetov — Doctoral Advisor, V.I. Romanovskiy Institute of Mathematics
+references_more: Additional references available upon request.
+footer: © 2026 Javlon R. Davronov · Last updated December 2026
+ui:
+  stats:
+  - peer-reviewed publications
+  - Google Scholar citations
+  - h-index (Google Scholar)
+  - conference contributions
+  nav:
+  - About
+  - Research
+  - Education
+  - Experience
+  - Teaching
+  - Publications
+  - Skills
+  h_profile: Profile
+  h_research: Research Interests
+  h_edu: Education
+  h_exp: Academic Appointments
+  h_teach: Teaching
+  h_mob: International Mobility &amp; Awards
+  h_pubs: Publications
+  h_skills: Skills &amp; Languages
+  h_refs: References
+  h_journals: Journal articles
+  h_procs: Conference proceedings (Scopus)
+  h_certs: Software registration certificates
+  h_abstracts: Conference abstracts
+  bib_all: Download all (BibTeX)
+  cv_pdf: Download CV (PDF)
+  form34: Form 3.4 — list of scientific works (Word)
+  copied: Copied ✓
+  cert_label: Certificate of official registration of a computer program
+  in_uz: (In Uzbek)
+  in_ru: (In Russian)

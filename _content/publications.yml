@@ -1,0 +1,327 @@
+# Nashrlar ro‘yxati. Admin panel: app.pagescms.org
+journals:
+- title: >-
+    The discrete analogue of a high-order differential operator and its application to finding coefficients of optimal quadrature formulas
+  authors:
+  - Shadimetov, Kh.M.
+  - Davronov, J.R.
+  venue: Journal of Inequalities and Applications
+  year: 2024
+  volume: '2024'
+  number: ''
+  pages: '46'
+  doi: 10.1186/s13660-024-03111-7
+  tags:
+  - Q1
+  - Scopus
+  - WoS
+  lang: en
+  key: Shadimetov2024JIA
+- title: An optimal quadrature formula exact to the exponential function by the phi function method
+  authors:
+  - Hayotov, A.R.
+  - Babaev, S.S.
+  - Abduakhadov, A.
+  - Davronov, J.
+  venue: Studia Universitatis Babeș-Bolyai Mathematica
+  year: 2024
+  volume: '69'
+  number: '3'
+  pages: 651--663
+  doi: 10.24193/subbmath.2024.3.11
+  tags:
+  - Scopus
+  lang: en
+  key: Hayotov2024SUBBM
+- title: >-
+    On an optimal quadrature formula in the sense of Sard in the Sobolev space $L_2^{(2,0)}(0,1)$
+  authors:
+  - Shadimetov, Kh.M.
+  - Davronov, J.R.
+  venue: Uzbek Mathematical Journal
+  year: 2023
+  volume: '67'
+  number: '1'
+  pages: 120--128
+  doi: 10.29229/uzmj.2023-1-16
+  tags: []
+  lang: en
+  key: Shadimetov2023UMJ
+- title: The extremal function of the optimal interpolation formula in the $L_2^{(1,0)}(0,1)$ space
+  authors:
+  - Davronov, J.R.
+  venue: Scientific Reports of Bukhara State University
+  year: 2026
+  volume: ''
+  number: '9'
+  pages: 65--69
+  doi: ''
+  tags: []
+  lang: uz
+  key: Davronov2026BSU
+- title: A discrete analogue of an eighth-order differential operator
+  authors:
+  - Davronov, J.R.
+  venue: Problems of Computational and Applied Mathematics
+  year: 2023
+  volume: ''
+  number: 2(48)
+  pages: 100--108
+  doi: ''
+  tags: []
+  lang: ru
+  key: Davronov2023PCAM
+- title: On a discrete system of Wiener--Hopf type
+  authors:
+  - Davronov, J.R.
+  venue: Problems of Computational and Applied Mathematics
+  year: 2022
+  volume: ''
+  number: 5/1(44)
+  pages: 84--92
+  doi: ''
+  tags: []
+  lang: ru
+  key: Davronov2022PCAM
+- title: A discrete analogue of the operator $\frac{d^4}{dx^4}+1$ and its properties
+  authors:
+  - Boltaev, A.K.
+  - Davronov, J.R.
+  venue: Bulletin of the Institute of Mathematics
+  year: 2022
+  volume: ''
+  number: '5'
+  pages: 41--49
+  doi: ''
+  tags: []
+  lang: en
+  key: Boltaev2022BIM
+- title: >-
+    Coefficients of the optimal quadrature formula in the sense of Sard in the Sobolev space $L_2^{(1,0)}(0,1)$
+  authors:
+  - Boltaev, A.K.
+  - Davronov, J.R.
+  venue: Bulletin of the Institute of Mathematics
+  year: 2021
+  volume: ''
+  number: '5'
+  pages: 40--49
+  doi: ''
+  tags: []
+  lang: uz
+  key: Boltaev2021BIM
+- title: On an optimal interpolation formula in the space $W_{2,\sigma}^{(1,0)}$
+  authors:
+  - Babaev, S.S.
+  - Mamatova, N.H.
+  - Davronov, J.R.
+  venue: Bulletin of the Institute of Mathematics
+  year: 2020
+  volume: ''
+  number: '4'
+  pages: 1--12
+  doi: ''
+  tags: []
+  lang: en
+  key: Babaev2020BIM
+- title: The idea of the Galerkin method
+  authors:
+  - Davronov, J.R.
+  venue: Vestnik Nauki i Obrazovaniya
+  year: 2020
+  volume: ''
+  number: ''
+  pages: 6--9
+  doi: ''
+  tags: []
+  lang: ru
+  key: Davronov2020VNO
+proceedings:
+- title: >-
+    Construction of the optimal quadrature formula in the $L_2^{(2,0)}(0,1)$ space by Sobolev's method
+  authors:
+  - Shadimetov, Kh.M.
+  - Davronov, J.R.
+  venue: AIP Conference Proceedings
+  year: 2024
+  volume: '3004'
+  number: ''
+  pages: 060039
+  doi: 10.1063/5.0199831
+  tags:
+  - Scopus
+  lang: en
+  key: Shadimetov2024AIP
+- title: >-
+    Constructing basis functions in the $W_2^{(1,0)}$ space for the finite element method for 1D two-point boundary-value problems
+  authors:
+  - Babaev, S.S.
+  - Davronov, J.R.
+  - Mirzakulov, J.
+  - Mirzaeva, G.
+  - Amonova, N.
+  venue: AIP Conference Proceedings
+  year: 2024
+  volume: '3004'
+  number: ''
+  pages: 060019
+  doi: 10.1063/5.0199590
+  tags:
+  - Scopus
+  lang: en
+  key: Babaev2024AIP
+- title: Optimal interpolation formulas exact for trigonometric functions
+  authors:
+  - Babaev, S.S.
+  - Davronov, J.R.
+  - Abdullaev, A.
+  - Polvonov, S.
+  venue: AIP Conference Proceedings
+  year: 2023
+  volume: '2781'
+  number: ''
+  pages: '020064'
+  doi: 10.1063/5.0144754
+  tags:
+  - Scopus
+  lang: en
+  key: Babaev2023AIP
+certificates:
+- title: >-
+    Optimal kvadratur formulaning xatolik funksionali normasiga shartsiz minimum beruvchi koeffitsiyentlarni topish algoritmi
+  title_en: >-
+    An algorithm for finding the coefficients that give an unconditional minimum to the norm of the error functional of an optimal quadrature formula
+  authors:
+  - Shadimetov Kh.M.
+  - Boltaev A.K.
+  - Davronov J.R.
+  number: DGU 46017
+  year: 2024
+abstracts:
+- title: Coefficients of the optimal quadrature formula in the $L_2^{(m,0)}(0,1)$ space
+  authors:
+  - Boltaev A.K.
+  - Davronov J.R.
+  - Abdurakhimov D.I.
+  event: >-
+    Republican Scientific-Practical Conference “Green Development: Solutions for a Sustainable Future,” Tashkent, Uzbekistan, 16 April 2025, pp. 773–775.
+  lang: uz
+- title: >-
+    The form of the square of the error functional of the optimal quadrature formula in the sense of Sard in the $L_2^{(m,0)}(0,1)$ space
+  authors:
+  - Boltaev A.K.
+  - Davronov J.R.
+  - Abdurakhimov D.I.
+  event: Ibid., Tashkent, Uzbekistan, 16 April 2025, pp. 776–778.
+  lang: uz
+- title: A discrete analogue of a higher-order differential operator
+  authors:
+  - Davronov J.R.
+  event: >-
+    International Scientific Conference “Modern Problems of Differential Equations and Their Applications,” Part 2, Tashkent, Uzbekistan, 23–25 November 2023, pp. 135–136.
+  lang: uz
+- title: Properties of a discrete analogue
+  authors:
+  - Davronov J.R.
+  event: >-
+    Abstracts of the VII World Congress of Turkic World Mathematicians (TWMS Congress-2023), p. 414.
+  lang: en
+- title: The discrete analogue $D_m[\beta]$ of the differential operator $\frac{d^{2m}}{dx^{2m}}+1$
+  authors:
+  - Davronov J.R.
+  event: >-
+    International Scientific and Practical Conference “Actual Problems of Mathematical Modeling and Information Technology,” Nukus, Uzbekistan, 2–3 May 2023, pp. 49–50.
+  lang: uz
+- title: The Riesz element of a quadrature formula in the sense of Sard
+  authors:
+  - Davronov J.R.
+  - Alikulov A.B.
+  event: >-
+    Republican Scientific-Practical Conference “Actual Problems of Algebra and Analysis,” Part 1, Termez State University &amp; V.I. Romanovskiy Institute of Mathematics, Termez, Uzbekistan, 18–19 November 2022.
+  lang: ru
+- title: A system for finding the optimal coefficients of quadrature formulas in the Sobolev space
+  authors:
+  - Boltaev A.K.
+  - Davronov J.R.
+  event: >-
+    Uzbekistan–Malaysia International Conference “Computational Models and Technologies” (CMT 2022), Tashkent, Uzbekistan, 16–17 September 2022.
+  lang: ru
+- title: >-
+    Coefficients of the optimal quadrature formula in the sense of Sard in the space $L_2^{(2,0)}(0,1)$
+  authors:
+  - Davronov J.R.
+  event: >-
+    International Scientific-Practical Conference “Modern Problems of Applied Mathematics and Information Technologies,” Bukhara, Uzbekistan, 11–12 May 2022.
+  lang: uz
+- title: The extremal function of an optimal quadrature formula
+  authors:
+  - Davronov J.R.
+  event: >-
+    Republican Scientific-Practical Conference “Theoretical Foundations and Applied Problems of Modern Mathematics,” Vol. II, Andijan, Uzbekistan, 28 March 2022, pp. 177–179.
+  lang: uz
+- title: Properties of the discrete analogue of a differential operator
+  authors:
+  - Davronov J.R.
+  event: >-
+    VII International Scientific Conference “Modern Problems of Applied Mathematics and Information Technologies – Al-Khwarizmi 2021,” Fergana, Uzbekistan, 15–17 November 2021.
+  lang: en
+- title: The discrete analogue $D_2[\beta]$ of the differential operator $\frac{d^4}{dx^4}+1$
+  authors:
+  - Shadimetov Kh.M.
+  - Davronov J.R.
+  event: >-
+    Republican Scientific Conference with International Participation “Differential Equations and Related Problems of Analysis,” Bukhara, Uzbekistan, 4–5 November 2021.
+  lang: uz
+- title: >-
+    On the solution of the first half of the main problem of the theory of quadrature formulas in the Sobolev space
+  authors:
+  - Davronov J.R.
+  event: >-
+    International Scientific-Practical Conference “Modern Problems of Applied Mathematics and Information Technologies,” Bukhara, Uzbekistan, 15 April 2021, p. 208.
+  lang: ru
+- title: An optimal approximation formula in the $W_{2,\sigma}^{(1,0)}$ space
+  authors:
+  - Babaev S.S.
+  - Davronov J.R.
+  event: >-
+    Republican Online Conference of Young Scientists “Modern Problems of Mathematics and Applied Mathematics,” 21 May 2020.
+  lang: en
+- title: >-
+    Construction of a discrete analogue of the differential operator $\frac{d^2}{dx^2}-\sigma^2$
+  authors:
+  - Babaev S.S.
+  - Davronov J.R.
+  event: >-
+    Republican Online Scientific-Practical Conference “Actual Problems of Mathematics, Physics and Information Technologies,” Bukhara, Uzbekistan, 15 April 2020, p. 155.
+  lang: uz
+- title: The extremal function of an interpolation formula in the $W_{2,\sigma}^{(1,0)}$ space
+  authors:
+  - Babaev S.S.
+  - Davronov J.R.
+  - Khayriev U.N.
+  event: Ibid., Bukhara, Uzbekistan, 15 April 2020, pp. 155–156.
+  lang: uz
+- title: >-
+    Approximate solution of boundary-value problems for elliptic differential equations by the Rayleigh–Ritz method
+  authors:
+  - Babaev S.S.
+  - Mamatova N.H.
+  - Davronov J.R.
+  event: Ibid., Bukhara, Uzbekistan, 15 April 2020, p. 154.
+  lang: en
+- title: An optimal interpolation formula in the $W_{2,\sigma}^{(1,0)}$ space
+  authors:
+  - Babaev S.S.
+  - Davronov J.R.
+  event: >-
+    Conference “Modern Problems of Differential Equations and Related Branches of Mathematics,” Fergana, Uzbekistan, 12–13 March 2020, pp. 264–265.
+  lang: en
+- title: >-
+    Optimization of numerical integration formulas with derivatives in the $L_2^{(m)}(0,1)$ space
+  authors:
+  - Akhmedov D.M.
+  - Mamatova N.H.
+  - Davronov J.R.
+  event: >-
+    Republican Scientific Conference “New Results in Mathematics and Their Applications,” Samarkand State University, Samarkand, Uzbekistan, 14–15 May 2018, p. 132.
+  lang: ru

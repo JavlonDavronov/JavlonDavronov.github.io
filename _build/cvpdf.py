@@ -70,14 +70,14 @@ p{{margin:2px 0}}
 <h2>References</h2><p>{T['refs']}</p><p>{T['refs_more']}</p>
 </body></html>"""
 
-def build_pdf(T, site_dir):
+def build_pdf(T, site_dir, photo="Davronov_J_R.webp"):
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     if not chrome:
         print("WARNING: no Chrome found; PDF CV not rebuilt", file=sys.stderr)
         return False
     src = os.path.join(site_dir, "_build", "cv_print.html")
     with open(src, "w", encoding="utf-8") as f:
-        f.write(build_html(T, "../Davronov_J_R.webp"))
+        f.write(build_html(T, "../" + photo))
     out = os.path.join(site_dir, "Javlon_Davronov_CV.pdf")
     tmp = out + ".tmp.pdf"
     subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",

@@ -1,0 +1,126 @@
+# Sayt matnlari (uz). Admin panel: app.pagescms.org
+name: Javlon R. Davronov, PhD
+role: Matematika dotsenti v.b. · Toshkent xalqaro universiteti<br>Toshkent, O‘zbekiston
+title: Javlon R. Davronov, PhD — Matematik
+description: >-
+  Javlon R. Davronov, PhD — Toshkent xalqaro universiteti matematika dotsenti v.b. Optimal kvadratur va interpolyatsion formulalar.
+profile:
+- >-
+  Sobolev va Hilbert fazolarida optimal kvadratur va interpolyatsion formulalar nazariyasi bo‘yicha ixtisoslashgan hisoblash matematigi (PhD, 2025). {NP} ta taqrizli ilmiy maqola muallifi — jumladan, <em>Journal of Inequalities and Applications</em> (Q1) jurnalidagi maqola va Scopus bazasidagi {NS} ta maqola — hamda {NA} ta konferensiya tezisi muallifi. Yuqori tartibli differensial operatorlarning diskret analoglarini qurishning konstruktiv usulini ishlab chiqqan; bu usul optimal kvadratur formulalar koeffitsiyentlarini oshkor ko‘rinishda topish imkonini beradi.
+- >-
+  Hozirda Toshkent xalqaro universitetida dotsent vazifasini bajaruvchi: bakalavriat uchun matematika kurslari va LaTeX asosidagi o‘quv materiallarini ishlab chiqadi. Akademik T.A. Sarimsoqov nomidagi stipendiya (2024) sohibi va Orhun almashinuv dasturi doirasida akademik mobillik ishtirokchisi (Istanbul Ticaret universiteti, Turkiya, 2025).
+ids_line: Scopus h-indeks 3 · Web of Science h-indeks 2 · Scopus Author ID 58451434500
+research:
+- >-
+  Sobolev va Hilbert fazolarida optimal kvadratur va interpolyatsion formulalar (Sobolev usuli, Sard masalasi)
+- Yuqori tartibli differensial operatorlarning diskret analoglari va ularning tatbiqlari
+- Kasr tartibli integrallarni taqribiy hisoblash
+- Furye integrallari va kompyuter tomografiyasining matematik asoslari
+- Sonli tahlilda funksional-analitik usullar; Hilbert fazolari nazariyasi
+education:
+- title: Fizika-matematika fanlari bo‘yicha falsafa doktori (PhD)
+  date: '2025'
+  where: >-
+    Hisoblash va diskret matematika (01.01.03) · O‘zbekiston Milliy universiteti, Toshkent · daraja 2025-yil 24-sentabrda berilgan
+  bullets:
+  - >-
+    Dissertatsiya: “Yuqori tartibli differensial operatorlarning fundamental yechimi uchun aniq bo‘lgan taqribiy integrallashning optimal algoritmlari”
+  - >-
+    Doktorlik tadqiqoti: O‘zbekiston Fanlar akademiyasi V.I. Romanovskiy nomidagi Matematika instituti (2022–2024)
+  - 'Ilmiy rahbar: prof. X.M. Shadimetov'
+- title: Matematika magistri
+  date: 2018 – 2020
+  where: Buxoro davlat universiteti, Buxoro, O‘zbekiston
+  bullets: []
+- title: Matematika bakalavri
+  date: 2014 – 2018
+  where: Buxoro davlat universiteti, Buxoro, O‘zbekiston
+  bullets: []
+experience:
+- title: Dotsent v.b.
+  date: 2025-yil fevral – hozirgacha
+  where: Aniq fanlar va raqamli texnologiyalar kafedrasi, Toshkent xalqaro universiteti
+  bullets:
+  - >-
+    Bakalavriatda oltita fandan dars beradi: Calculus I va II, Chiziqli algebra, Diskret tuzilmalar, Differensial tenglamalar, Iqtisodchilar uchun matematika.
+  - Fan dasturlari, ma’ruza matnlari va masalalar to‘plamlarini LaTeX’da tayyorlaydi.
+- title: O‘qituvchi
+  date: 2024 – 2025-yil fevral
+  where: Aniq fanlar va raqamli texnologiyalar kafedrasi, Toshkent xalqaro universiteti
+  bullets: []
+- title: Tayanch doktorant (PhD)
+  date: 2022 – 2024
+  where: O‘zbekiston Fanlar akademiyasi V.I. Romanovskiy nomidagi Matematika instituti
+  bullets:
+  - >-
+    Yuqori tartibli differensial operatorlarning diskret analoglarini qurdi va ularni optimal kvadratur formulalar qurishga tatbiq etdi (<em>Journal of Inequalities and Applications</em>, Q1).
+  - >-
+    Optimal koeffitsiyentlarni topish va tekshirish uchun Maple’da simvolik va sonli hisoblashlar bajardi.
+- title: Stajyor-tadqiqotchi
+  date: 2021 – 2022
+  where: O‘zbekiston Fanlar akademiyasi V.I. Romanovskiy nomidagi Matematika instituti
+  bullets: []
+- title: O‘qituvchi
+  date: '2020'
+  where: Buxoro davlat universiteti, Buxoro, O‘zbekiston
+  bullets: []
+teaching:
+- >-
+  <b>Toshkent xalqaro universiteti</b> (2024 – hozirgacha): Calculus I; Calculus II; Chiziqli algebra; Diskret tuzilmalar; Differensial tenglamalar; Iqtisodchilar uchun matematika
+- '<b>Buxoro davlat universiteti</b> (2020): Matematik analiz; Chiziqli algebra'
+mobility:
+- title: Orhun almashinuv dasturi — professor-o‘qituvchilar mobilligi
+  date: 2025-yil 2–9-noyabr
+  where: Istanbul Ticaret universiteti, Istanbul, Turkiya
+  bullets:
+  - >-
+    Tashrif buyurgan o‘qituvchi sifatida universitet professor-o‘qituvchilari uchun 6 soatlik malaka oshirish seminarini hamkorlikda o‘tkazdi.
+- title: Akademik T.A. Sarimsoqov nomidagi stipendiya — g‘olib
+  date: 2024-yil yanvar
+  where: >-
+    Matematika fani va ta’limini qo‘llab-quvvatlash jamg‘armasi, V.I. Romanovskiy nomidagi Matematika instituti
+  bullets: []
+skills:
+- label: Hisoblash
+  text: Maple (simvolik va sonli hisoblashlar, optimal koeffitsiyentlarni tekshirish)
+- label: Ilmiy matn terish
+  text: LaTeX (ilmiy maqolalar, o‘quv materiallari)
+- label: Tillar
+  text: O‘zbek (ona tili) · Ingliz (o‘rta daraja; akademik o‘qish va yozish) · Turk (o‘rta daraja)
+references: Prof. X.M. Shadimetov — ilmiy rahbar, V.I. Romanovskiy nomidagi Matematika instituti
+references_more: Qo‘shimcha tavsiyanomalar so‘rov bo‘yicha taqdim etiladi.
+footer: '© 2026 Javlon R. Davronov · Oxirgi yangilanish: 2026-yil dekabr'
+ui:
+  stats:
+  - taqrizli ilmiy maqola
+  - Google Scholar iqtiboslari
+  - h-indeks (Google Scholar)
+  - konferensiya tezislari
+  nav:
+  - Men haqimda
+  - Tadqiqot
+  - Ta’lim
+  - Tajriba
+  - O‘qitish
+  - Nashrlar
+  - Ko‘nikmalar
+  h_profile: Profil
+  h_research: Ilmiy qiziqishlar
+  h_edu: Ta’lim
+  h_exp: Ish tajribasi
+  h_teach: O‘qitish
+  h_mob: Xalqaro akademik mobillik va mukofotlar
+  h_pubs: Nashrlar
+  h_skills: Ko‘nikmalar va tillar
+  h_refs: Tavsiyanomalar
+  h_journals: Jurnal maqolalari
+  h_procs: Konferensiya materiallari (Scopus)
+  h_certs: Dasturiy guvohnomalar
+  h_abstracts: Konferensiya tezislari
+  bib_all: Hammasini yuklab olish (BibTeX)
+  cv_pdf: CV’ni yuklab olish (PDF)
+  form34: 3.4-shakl — ilmiy ishlar ro‘yxati (Word)
+  copied: Nusxalandi ✓
+  cert_label: EHM uchun dasturning rasmiy ro‘yxatdan o‘tkazilganligi to‘g‘risidagi guvohnoma
+  in_uz: (o‘zbek tilida)
+  in_ru: (rus tilida)
