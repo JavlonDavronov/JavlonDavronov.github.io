@@ -27,6 +27,7 @@ def build_html(T, photo_rel):
     j = "".join(pub_li(p, T) for p in pubs.JOURNALS)
     c = "".join(pub_li(p, T) for p in pubs.PROCEEDINGS)
     a = "".join(pubs.abstract_html(x, T, plain=True) for x in pubs.ABSTRACTS)
+    cert = "".join(pubs.cert_html(x, T) for x in pubs.CERTIFICATES)
     skills = "".join(f"<p><b>{k}:</b> {v}</p>" for k, v in T["skills"])
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Javlon R. Davronov — CV</title>
 <style>
@@ -63,6 +64,7 @@ p{{margin:2px 0}}
 <h2>Publications</h2>
 <h3>Peer-Reviewed Journal Articles</h3><ol>{j}</ol>
 <h3>Peer-Reviewed Conference Proceedings</h3><ol>{c}</ol>
+<h3>Software Registration Certificates</h3><ol>{cert}</ol>
 <h3>Conference Abstracts</h3><ol>{a}</ol>
 <h2>Skills</h2>{skills}
 <h2>References</h2><p>{T['refs']}</p><p>{T['refs_more']}</p>

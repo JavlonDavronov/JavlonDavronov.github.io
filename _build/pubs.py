@@ -76,8 +76,21 @@ PROCEEDINGS = [
          doi="10.1063/5.0144754", tags=["Scopus"], lang=None, star=True),
 ]
 
+# Software registration certificates (Intellectual Property Agency of Uzbekistan, DGU numbers).
+# title is the original (Uzbek) title; title_en is an English rendering.
+CERTIFICATES = [
+    dict(authors=["Shadimetov Kh.M.", "Boltaev A.K.", "Davronov J.R."],
+         title="Optimal kvadratur formulaning xatolik funksionali normasiga shartsiz minimum beruvchi koeffitsiyentlarni topish algoritmi",
+         title_en="An algorithm for finding the coefficients that give an unconditional minimum to the norm of the error functional of an optimal quadrature formula",
+         number="DGU 46017", year=2024),
+]
+
 # Conference abstracts: (authors, title, event/details, lang)
 ABSTRACTS = [
+    (["Boltaev A.K.", "Davronov J.R.", "Abdurakhimov D.I."], "Coefficients of the optimal quadrature formula in the $L_2^{(m,0)}(0,1)$ space",
+     "Republican Scientific-Practical Conference “Green Development: Solutions for a Sustainable Future,” Tashkent, Uzbekistan, 16 April 2025, pp. 773–775.", "uz"),
+    (["Boltaev A.K.", "Davronov J.R.", "Abdurakhimov D.I."], "The form of the square of the error functional of the optimal quadrature formula in the sense of Sard in the $L_2^{(m,0)}(0,1)$ space",
+     "Ibid., Tashkent, Uzbekistan, 16 April 2025, pp. 776–778.", "uz"),
     (["Davronov J.R."], "A discrete analogue of a higher-order differential operator",
      "International Scientific Conference “Modern Problems of Differential Equations and Their Applications,” Part 2, Tashkent, Uzbekistan, 23–25 November 2023, pp. 135–136.", "uz"),
     (["Davronov J.R."], "Properties of a discrete analogue",
@@ -208,6 +221,8 @@ def section(T):
   <ol class="pubs">{j}</ol>
   <h3 class="sub">{T['h_procs']} <span class="count">{len(PROCEEDINGS)}</span></h3>
   <ol class="pubs">{c}</ol>
+  <h3 class="sub">{T['h_certs']} <span class="count">{len(CERTIFICATES)}</span></h3>
+  <ol class="pubs">{"".join(cert_html(x, T) for x in CERTIFICATES)}</ol>
   <details>
     <summary>{T['h_abstracts']} ({len(ABSTRACTS)})</summary>
     <ol class="pubs" style="margin-top:12px">{a}</ol>
@@ -278,3 +293,11 @@ def math_plain(s):
         else:
             out.append(html.escape(p.replace("--", "–").replace("'", "’"), quote=False))
     return "".join(out)
+
+
+def cert_html(c, T):
+    names = ", ".join(bold_me(x) for x in c["authors"])
+    sep = " " if c["authors"][-1].endswith(".") else ". "
+    tr = "" if T["lang"] == "uz" else f' <span class="muted">[{html.escape(c["title_en"], quote=False)}]</span>'
+    return (f'<li>{names}{sep}“{html.escape(c["title"], quote=False)}.”{tr} '
+            f'{T["cert_label"]} № {c["number"]}, {c["year"]}.</li>')

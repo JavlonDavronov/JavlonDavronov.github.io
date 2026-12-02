@@ -30,6 +30,7 @@ import cvpdf
 
 EN = dict(
     lang="en", file="index.html",
+    h_certs="Software registration certificates", cert_label="Certificate of official registration of a computer program", form34="Form 3.4 — list of scientific works (Word)",
     bib_all="Download all (BibTeX)", h_journals="Journal articles", h_procs="Conference proceedings (Scopus)", h_abstracts="Conference abstracts", cv_pdf="Download CV (PDF)", copied="Copied ✓",
     title="Javlon R. Davronov, PhD — Mathematician",
     desc="Javlon R. Davronov, PhD — Acting Associate Professor of Mathematics, Tashkent International University. Optimal quadrature and interpolation formulas.",
@@ -94,6 +95,7 @@ EN = dict(
 
 UZ = dict(
     lang="uz", file="uz.html",
+    h_certs="Dasturiy guvohnomalar", cert_label="EHM uchun dasturning rasmiy ro‘yxatdan o‘tkazilganligi to‘g‘risidagi guvohnoma", form34="3.4-shakl — ilmiy ishlar ro‘yxati (Word)",
     bib_all="Hammasini yuklab olish (BibTeX)", h_journals="Jurnal maqolalari", h_procs="Konferensiya materiallari (Scopus)", h_abstracts="Konferensiya tezislari", cv_pdf="CV’ni yuklab olish (PDF)", copied="Nusxalandi ✓",
     title="Javlon R. Davronov, PhD — Matematik",
     desc="Javlon R. Davronov, PhD — Toshkent xalqaro universiteti matematika dotsenti v.b. Optimal kvadratur va interpolyatsion formulalar.",
@@ -158,6 +160,7 @@ UZ = dict(
 
 RU = dict(
     lang="ru", file="ru.html",
+    h_certs="Свидетельства о регистрации программ", cert_label="Свидетельство об официальной регистрации программы для ЭВМ", form34="Форма 3.4 — список научных трудов (Word)",
     bib_all="Скачать всё (BibTeX)", h_journals="Статьи в журналах", h_procs="Труды конференций (Scopus)", h_abstracts="Тезисы конференций", cv_pdf="Скачать CV (PDF)", copied="Скопировано ✓",
     title="Жавлон Р. Давронов, PhD — математик",
     desc="Жавлон Р. Давронов, PhD — и.о. доцента математики, Ташкентский международный университет. Оптимальные квадратурные и интерполяционные формулы.",
@@ -300,7 +303,7 @@ def page(T):
     <h1>{T['name']}</h1>
     <p class="role">{T['role']}</p>
     <div class="links">{links}</div>
-    <div class="cvbtn"><a class="btn" href="Javlon_Davronov_CV.pdf" download>⬇ {T['cv_pdf']}</a></div>
+    <div class="cvbtn"><a class="btn" href="Javlon_Davronov_CV.pdf" download>⬇ {T['cv_pdf']}</a> <a class="btn ghost" href="3-4-shakl_Davronov_J_R.docx" download>⬇ {T['form34']}</a></div>
   </div>
 </header>
 
