@@ -46,13 +46,19 @@ jobs:
           adb shell uiautomator dump /sdcard/window.xml
           adb exec-out cat /sdcard/window.xml > screen.xml
           adb logcat -d | grep -E 'AndroidRuntime|chromium|davronov' | tail -60 || true
-          grep -q 'Huquqiy kutubxona' screen.xml
+          grep -q 'android.webkit.WebView' screen.xml
+          adb shell input tap 325 710
+          sleep 3
+          adb exec-out screencap -p > book.png
+          test -s book.png
+          if cmp -s home.png book.png; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: offline-test
           path: |
             home.png
+            book.png
             screen.xml
             emulator.log
           retention-days: 1
