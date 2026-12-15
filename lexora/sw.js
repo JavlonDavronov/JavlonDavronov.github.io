@@ -1,0 +1,1 @@
+const C='lexora-v1';self.oninstall=e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./192.png','./512.png','./manifest.webmanifest'])));self.onfetch=e=>{if(e.request.method=='GET'&&new URL(e.request.url).origin==location.origin)e.respondWith(fetch(e.request).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))}
