@@ -26,9 +26,14 @@ jobs:
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
           sudo chown "$USER" /dev/kvm
           sdkmanager 'system-images;android-35;google_apis;x86_64' 'emulator' >sdk.log
-          echo no | avdmanager create avd -n test -k 'system-images;android-35;google_apis;x86_64'
-          emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
-          timeout 150 adb wait-for-device
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n test -d pixel_5 -k 'system-images;android-35;google_apis;x86_64'
+          find "$HOME" -name test.ini -print
+          emulator -list-avds
+          adb start-server
+          emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader > emulator.log 2>&1 &
+          sleep 5; cat emulator.log | tail -10; kill -0 $!; timeout 90 adb wait-for-device
           for i in {1..90}; do if adb shell getprop sys.boot_completed | grep -q 1; then break; fi; sleep 2; done
           adb shell input keyevent 82
           adb shell svc wifi disable
