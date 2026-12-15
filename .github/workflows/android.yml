@@ -1,31 +1,53 @@
-name: Compile Davronov Android shell
+name: Android offline acceptance
 on:
   push:
-    branches: [davronov-android-v1]
+    branches: [davronov-apk-test]
 permissions:
   contents: read
 jobs:
-  compile:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - working-directory: android
+      - name: Check signature, alignment and zero permissions
         run: |
           set -eu
           export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
-          jar="$ANDROID_HOME/platforms/android-35/android.jar"
-          mkdir classes
-          aapt2 compile --dir res -o res.zip
-          aapt2 link -I "$jar" --manifest AndroidManifest.xml -o shell.apk res.zip
-          javac -source 8 -target 8 -classpath "$jar" -d classes Main.java
-          d8 --lib "$jar" --min-api 26 classes/uz/davronov/law/*.class
-          zip shell.apk classes.dex
-          aapt2 dump badging shell.apk
+          apksigner verify --verbose --print-certs release.apk
+          zipalign -c 4 release.apk
+          aapt2 dump permissions release.apk | tee permissions.txt
+          ! grep -q 'uses-permission' permissions.txt || exit 1
+      - name: Boot Android 35 offline and launch the app
+        run: |
+          set -eu
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sudo chown "$USER" /dev/kvm
+          sdkmanager 'system-images;android-35;google_apis;x86_64' 'emulator' >sdk.log
+          echo no | avdmanager create avd -n test -k 'system-images;android-35;google_apis;x86_64'
+          emulator -avd test -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
+          timeout 150 adb wait-for-device
+          for i in {1..90}; do if adb shell getprop sys.boot_completed | grep -q 1; then break; fi; sleep 2; done
+          adb shell input keyevent 82
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell cmd connectivity airplane-mode enable
+          adb install release.apk
+          adb shell am start -W -n uz.davronov.law/.Main
+          sleep 8
+          adb exec-out screencap -p > home.png
+          adb shell uiautomator dump /sdcard/window.xml
+          adb exec-out cat /sdcard/window.xml > screen.xml
+          adb logcat -d | grep -E 'AndroidRuntime|chromium|davronov' | tail -60 || true
+          grep -q 'Huquqiy kutubxona' screen.xml
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: android-shell
-          path: android/shell.apk
-          retention-days: 2
+          name: offline-test
+          path: |
+            home.png
+            screen.xml
+            emulator.log
+          retention-days: 1
