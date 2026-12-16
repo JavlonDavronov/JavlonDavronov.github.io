@@ -1,4 +1,4 @@
-const CACHE='davronov-ai-v2';
+const CACHE='davronov-ai-v3';
 const files=['./','./index.html','./192.png','./512.png','./manifest.webmanifest','./Davronov-AI-1.0.apk','./Davronov-AI-1.0.apk.sha256'];
 const urls=files.map(f=>new URL(f,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -7,7 +7,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- await caches.delete('davronov-ai-v1');
+ await caches.delete('davronov-ai-v2');
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',e=>{
