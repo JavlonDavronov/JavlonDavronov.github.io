@@ -1,0 +1,73 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Lochin • Havo jangi</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;height:100vh;display:grid;place-items:center;background:#041729;color:white;font:16px Arial,sans-serif;overflow:hidden}main{position:relative;width:min(100vw,55.55vh);height:min(180vw,100vh);font-size:min(4vw,2.22vh);overflow:hidden}canvas{width:100%;height:100%}header,section{position:absolute;left:0;width:100%;display:flex;align-items:center}header{top:0;padding:.8em 1em;gap:.5em;background:linear-gradient(#002c50dd,transparent)}b{margin-right:auto;font:900 1.35em monospace}button{color:white;background:#042746b0;border:1px solid #ffffff55;border-radius:.8em;font:bold 1em Arial;padding:.8em;cursor:pointer}section{top:0;height:100%;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(#001e3a55,transparent 40%,#001e3ad9);pointer-events:none}section button{pointer-events:auto;background:#ffbf40;color:#142c41;font-size:1.2em;min-width:75%;box-shadow:0 .25em #d67a21;border:none}h1{font:italic 1000 4.35em Arial;letter-spacing:-.06em;margin:0;text-shadow:0 .07em #083e63}small{letter-spacing:.26em;font-weight:bold}p{line-height:1.45;margin:12em 0 1.4em}footer{margin-top:1.6em;font-weight:bold;color:#bff8ff}[hidden]{display:none}a{position:absolute;bottom:3%;color:white;text-decoration:underline;pointer-events:auto}
+</style>
+<main><canvas width="800" height="1440"></canvas><header><b>000000</b><span>♥ ♥ ♥</span><button id="sound">♪</button><button id="pause">Ⅱ</button></header><section><small>✦　 HAVO JANGI　 ✦</small><h1>LOCHIN</h1><p></p><button id="go">Parvozni boshlash</button><footer></footer><a href="Lochin.apk" download>Android uchun APK ↓</a></section></main>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),panel=$('section'),go=$('#go'),rnd=Math.random
+g.scale(2,2)
+let state='intro',best=0,score,lives,x,y,target,age,delay,fire,shield,power,bullets,enemies,sparks,keys={},audio,music=true,t=0,last=0
+try{best=+localStorage.lochin||0}catch(e){}
+function beep(f,end,d,v=.03){if(!music||!audio)return;let o=audio.createOscillator(),a=audio.createGain(),n=audio.currentTime;o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,n+d);a.gain.value=v;a.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(a);a.connect(audio.destination);o.start();o.stop(n+d)}
+function menu(title,msg,button){panel.hidden=false;$('h1').textContent=title;$('p').innerHTML=msg;go.textContent=button;$('footer').textContent='Rekord  •  '+best;$('a').hidden=location.protocol==='file:'||state==='pause';$('#pause').hidden=true}
+menu('LOCHIN','Barmog‘ingizni chapga yoki o‘ngga suring.<br>O‘q avtomatik otiladi. Har 10 ta nishon — kuchaytirgich!','Parvozni boshlash')
+function start(){
+if(!audio&&window.AudioContext)audio=new AudioContext();if(audio)audio.resume()
+if(state!=='pause'){score=age=fire=shield=power=0;lives=3;delay=.2;x=target=200;y=618;bullets=[];enemies=[];sparks=[]}
+state='play';panel.hidden=true;$('#pause').hidden=false;beep(330,990,.24)}
+go.onclick=start
+function hold(){if(state==='play'){state='pause';keys={};menu('PAUZA','Hisob • '+score,'Davom etish')}}
+$('#pause').onclick=hold;onblur=hold;document.onvisibilitychange=()=>{if(document.hidden)hold()}
+$('#sound').onclick=function(){music=!music;this.textContent=music?'♪':'×';beep(600,900,.1)}
+onkeydown=e=>{keys[e.key]=true;if(e.key==='Escape')hold();if(e.key===' '){e.preventDefault();if(!e.repeat)state==='play'?hold():start()}}
+onkeyup=e=>keys[e.key]=false
+function aim(e){let r=c.getBoundingClientRect();target=(e.clientX-r.left)*400/r.width}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);aim(e)};c.onpointermove=e=>{if(e.buttons)aim(e)}
+function oval(x,y,w,h,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()}
+function poly(color,...a){g.fillStyle=color;g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.closePath();g.fill()}
+function plane(X,Y,k,bad){
+g.save();g.translate(X,Y);g.scale(k,bad?-k:k)
+let paint=bad?'#fd5249':'#ffbc27',dark=bad?'#631c43':'#093968'
+oval(0,20,4,12+3*Math.sin(t*36),'#afffff')
+for(let side of [-1,1]){g.save();g.scale(side,1)
+poly(dark,0,-14,28,4,29,11,5,9,3,17,12,23,11,26,0,24)
+poly(paint,2,-13,26,4,27,8,4,5)
+poly('#fff2ce',17,-3,21,0,22,8,18,7)
+poly(paint,0,14,11,21,11,23,0,21)
+g.restore()}
+oval(0,-2,7,24,dark);oval(-1,-4,5.5,21,bad?paint:'#f0f9ff');oval(0,-5,4.5,10,dark);oval(-1,-8,3,5,'#49cfff');oval(0,-23,5,4,paint);oval(0,-24,14,1.4,'#ffffff99');g.restore()}
+let sky=g.createLinearGradient(0,0,100,720);sky.addColorStop(0,'#075090');sky.addColorStop(.6,'#09aaca');sky.addColorStop(1,'#0075a9')
+function world(){
+g.fillStyle=sky;g.fillRect(0,0,400,720)
+for(let i=0;i<75;i++){let a=i*137%400,b=(i*213+t*59)%780-30;oval(a,b,1+i%10,1,'#afffff32')}
+for(let i=0;i<5;i++){g.save();g.translate(i%2?390:10,(i*245+t*58)%1225-200);g.rotate(i);for(let [r,col] of [[91,'#5ce6d5'],[78,'#ffe4a3'],[70,'#16a795'],[54,'#14786f']])oval(0,0,r,r*1.5,col);g.restore()}
+for(let i=0;i<10;i++){let a=i*283%500-45,b=(i*129+t*104)%970-110;for(let j=0;j<6;j++)oval(a+27*Math.sin(j*2),b+j*10,25+j*3,23,'#ffffff28')}
+}
+function burst(a,b,col){for(let i=0;i<18;i++)sparks.push({a,b,v:rnd()*300-150,w:rnd()*300-150,l:.2+rnd()*.3,col})}
+function update(d){
+age+=d;shield-=d;power-=d;delay-=d;fire-=d
+target=Math.max(29,Math.min(371,target+((keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0))*360*d));x+=(target-x)*Math.min(1,18*d)
+if(delay<=0){let a=45+rnd()*310;enemies.push({a,x:a,y:-30,v:125+rnd()*45+Math.min(170,age*3),f:rnd()*6});delay=Math.max(.34,.95-age*.012)}
+if(fire<=0){for(let v of power>0?[-145,0,145]:[0])bullets.push({x,y:y-33,v});fire=.15;beep(770,270,.08,.009)}
+for(let b of bullets){b.y-=590*d;b.x+=b.v*d}
+for(let e of enemies){
+e.y+=e.v*d;e.x=e.a+30*Math.sin(e.f+e.y*.013)
+let hit=bullets.find(b=>!b.dead&&Math.abs(e.x-b.x)<24&&Math.abs(e.y-b.y)<23)
+if(hit){hit.dead=e.dead=true;score+=100;burst(e.x,e.y,'#ffcf53');if(score%1000===0){power=6;beep(440,1700,.45)}else beep(200,38,.2,.07)}
+else if((Math.abs(e.x-x)<40&&Math.abs(e.y-y)<34)||e.y>740){e.dead=true;if(shield<=0){shield=1.3;lives--;burst(x,y,'#ff6751');beep(115,32,.4,.1);if(!lives){state='end';best=Math.max(score,best);try{localStorage.lochin=best}catch(_){}menu('YAKUN','Hisob • '+score+'<br>Urilgan nishonlar • '+score/100,'Yana o‘ynash');break}}}}
+enemies=enemies.filter(e=>!e.dead);bullets=bullets.filter(b=>!b.dead&&b.y>0)
+for(let p of sparks){p.a+=p.v*d;p.b+=p.w*d;p.l-=d}sparks=sparks.filter(p=>p.l>0)
+$('b').textContent=('000000'+score).slice(-6);$('span').textContent='♥ '.repeat(lives)}
+function frame(n){
+let d=Math.min(.033,(n-last)/1000);last=n;if(state!=='pause')t+=d
+world();if(state==='play')update(d)
+if(panel.hidden){
+for(let e of enemies)plane(e.x,e.y,.85,true)
+for(let b of bullets){oval(b.x,b.y,4,12,'#ff9c2c');oval(b.x,b.y,2,9,'#fff')}
+for(let p of sparks)oval(p.a,p.b,p.l*10,p.l*10,p.col)
+if(shield>0)oval(x,y,39,39,'#ffffff70');plane(x,y,1,false)
+if(power>0){g.fillStyle='#ffdc4b';g.fillRect(20,690,power*60,6)}
+}else{g.save();g.translate(200,326+Math.sin(t*2)*6);g.rotate(-.25+Math.sin(t)*.1);plane(0,0,3.25,false);g.restore()}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script></html>
