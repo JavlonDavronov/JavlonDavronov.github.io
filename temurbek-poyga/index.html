@@ -1,0 +1,87 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07234b">
+<title>Temurbek poygasi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#11549c,#041636);color:white;font:bold 16px system-ui;text-align:center}main{max-width:490px;margin:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:8px 10px max(10px,env(safe-area-inset-bottom));gap:9px}header,footer,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}header{height:50px}#who{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1;text-align:left}button,input,label{font:inherit;border:0;border-radius:16px;padding:13px;min-width:0}button,label{cursor:pointer;background:#1266dc;color:white;box-shadow:0 4px #003d95;touch-action:manipulation}button:active,label:active{transform:translateY(3px);box-shadow:none}section{flex:1;min-height:0}canvas{width:100%;height:100%;display:block;border-radius:24px;touch-action:none}footer button{flex:1;font-size:32px;padding:6px;background:#197aff}#score{color:#ffda43}#shade{position:fixed;inset:0;background:#031c4599;overflow:auto;display:flex;padding:12px}article{margin:auto;width:min(100%,355px);background:linear-gradient(#fff,#e3f3ff);color:#082653;padding:20px;border-radius:30px;box-shadow:0 16px 50px #00163880}h1{font:italic 1000 34px/1 system-ui;letter-spacing:-1.5px;margin:8px 0 14px;color:#09409d;overflow-wrap:anywhere}small{display:block;font-size:12px;color:#385577;margin-top:10px}#avatar{width:87px;height:87px;display:grid;place-items:center;margin:0 auto 6px;background:#cbeaff center/cover;border:4px solid #fff;outline:3px solid #1584fc;border-radius:19px;font-size:44px}.row label{flex:1;font-size:14px;padding:12px 2px}input{width:100%;border:2px solid #aacdf2;text-align:center;color:#072959;margin:6px 0 12px}#start{width:100%;background:#ffcf32;color:#081f53;box-shadow:0 5px #ec9209;font-size:20px;margin:16px 0 5px}#hint{font-size:14px;margin:12px 0}#remove{background:none;box-shadow:none;color:#1455ad;font-size:13px;padding:6px}#pause{padding:10px 16px}[hidden]{display:none!important}
+</style>
+<main><header><span id="who">🏁 Temurbek poygasi</span><span id="score">★ 0</span><span id="meters">0 m</span><button id="pause" aria-label="Tanaffus">Ⅱ</button></header>
+<section><canvas id="road" width="360" height="560"></canvas></section>
+<footer><button id="left" aria-label="Chapga">◀</button><button id="right" aria-label="O‘ngga">▶</button></footer></main>
+<div id="shade"><article><b id="badge">🏁 &nbsp; KO‘K CHAQMOQ &nbsp; 🏁</b><h1 id="title">Temurbek poygasi</h1>
+<div id="setup"><div id="avatar">🏎️</div><button id="remove" hidden>Rasmni olib tashlash</button>
+<div id="hint">Rasmingizni kiriting</div>
+<div class="row"><label>📷 Kamera<input hidden type="file" accept="image/*" capture="user"></label><label>🖼️ Galereya<input hidden type="file" accept="image/*"></label></div>
+<small>Rasm faqat shu qurilmada ishlatiladi.</small><br>
+<label for="name" style="background:none;box-shadow:none;color:inherit">Ismingizni kiriting</label><input id="name" maxlength="18" value="Temurbek" autocomplete="off">
+<div>⭐ Yulduzlarni tering, mashinalarni chetlab o‘ting!</div></div>
+<button id="start">Poygani boshlash ▶</button><small>◀ &nbsp; Chapga &nbsp; • &nbsp; 500 metr &nbsp; • &nbsp; O‘ngga &nbsp; ▶</small></article></div>
+<script>
+const $=id=>document.getElementById(id),c=$('road'),g=c.getContext('2d'),lanes=[96,180,264];
+let mode='setup',photo=null,dist=0,stars=0,lane=1,x=180,objects=[],next=15,slow=0,last=0,driver='Temurbek',version=0;
+function portrait(p){
+ photo=p;$('avatar').style.backgroundImage=p?'url('+p.toDataURL()+')':'none';$('avatar').textContent=p?'':'🏎️';$('remove').hidden=!p;$('hint').textContent=p?'Rasm tayyor!':'Rasmingizni kiriting'
+}
+$('remove').onclick=()=>{version++;portrait(null);$('start').disabled=false};
+document.querySelectorAll('[type=file]').forEach(el=>el.onchange=async()=>{
+ const f=el.files[0];if(!f)return;el.value='';let v=++version;
+ const url=URL.createObjectURL(f),im=new Image();$('start').disabled=true;
+ try{im.src=url;await im.decode();if(version!==v)return;
+ let p=document.createElement('canvas'),s=Math.min(im.width,im.height);p.width=p.height=192;
+ p.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,192,192);portrait(p)
+ }catch{$('hint').textContent='Rasm ochilmadi. Boshqasini tanlang.'}finally{URL.revokeObjectURL(url);if(version===v)$('start').disabled=false}
+});
+function move(n){if(mode==='race')lane=Math.max(0,Math.min(2,lane+n))}
+$('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);
+c.onpointerdown=e=>move(e.offsetX<c.clientWidth/2?-1:1);
+onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key==='Escape')pause()};
+function pause(){if(mode!=='race')return;mode='paused';$('shade').hidden=false;$('setup').hidden=true;$('title').textContent='Tanaffus';$('start').textContent='Davom etish ▶'}
+$('pause').onclick=pause;document.onvisibilitychange=()=>{if(document.hidden)pause()};
+$('start').onclick=()=>{
+ if(mode!=='paused'){
+ driver=$('name').value.trim()||'Temurbek';$('name').value=driver;$('who').textContent='🏁 '+driver;
+ dist=stars=slow=0;next=15;lane=1;x=180;objects=[]
+ }
+ mode='race';$('shade').hidden=true;last=performance.now()
+};
+function tick(dt){
+ slow=Math.max(0,slow-dt);dist+=dt*(slow?5:11+dist/100);
+ x+=(lanes[lane]-x)*Math.min(1,dt*17);
+ if(dist>=next&&next<455){
+ let row=Math.floor(next/32),l=Math.floor(Math.random()*3);
+ objects.push({l,d:next,star:true});
+ if(row>0)objects.push({l:(l+1+row%2)%3,d:next,star:false});next+=32
+ }
+ for(let o of objects){
+ o.y=(dist-o.d)*11-40;
+ if(!o.done&&Math.abs(o.y-466)<(o.star?32:56)&&Math.abs(lanes[o.l]-x)<36){
+ o.done=true;if(o.star)stars++;else slow=.85
+ }}
+ objects=objects.filter(o=>!o.done&&o.y<600);
+ $('score').textContent='★ '+stars;$('meters').textContent=Math.min(500,Math.floor(dist))+' m';
+ if(dist>=500){mode='end';$('shade').hidden=false;$('setup').hidden=false;$('badge').textContent='🏆 500 m  •  ★ '+stars+' / 14';$('title').textContent='Barakalla, '+driver+'!';$('start').textContent='Yana poyga ▶'}
+}
+function box(x,y,w,h,color,r=0){g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function car(a,b,color){
+ g.save();g.translate(a,b);box(-24,-31,48,72,'#06153466',12);
+ for(let i of [-1,1])for(let j of [-1,1])box(i*20-4,j*19-8,8,17,'#102039',3);
+ box(-21,-36,42,72,color,11);box(-4,-35,8,68,'#ffffffaa',2);
+ box(-17,-19,34,40,'#092952',9);box(-14,-17,28,10,'#79dfff',5);box(-15,-5,30,18,color,5);
+ for(let i of [-1,1]){box(i*12-5,-32,10,6,'#fffcc1',3);box(i*12-5,27,10,5,'#ff4152',2)}
+ g.restore()
+}
+function draw(){
+ box(0,0,360,560,'#51cc91');box(46,0,268,560,'#394865');box(55,0,250,560,'#445472');
+ let t=dist*11;
+ for(let y=t%80-80;y<560;y+=80){
+ for(let i of [44,306]){box(i,y,10,40,'white');box(i,y+40,10,40,'#ff5856')}
+ for(let i of [138,222])box(i-2,y,4,38,'#dfefff',2);
+ for(let i of [20,340]){box(i-16,y+5,33,34,'#14986d',17);box(i-16,y,30,30,'#1eb467',15);box(i-12,y+2,19,17,'#89eb62',9)}
+ }
+ for(let i=0;i<14;i++)for(let j=0;j<2;j++)box(54+18*i,466+(dist-500)*11+j*18,18,18,(i+j)%2?'white':'#101b31');
+ for(let o of objects){let a=lanes[o.l];if(o.star){g.font='bold 44px sans-serif';g.textAlign='center';g.fillStyle='#e88812';g.fillText('★',a,o.y+17);g.fillStyle='#ffdf36';g.fillText('★',a,o.y+13)}else car(a,o.y,'#fa5048')}
+ car(x,466,'#108aff');g.save();g.translate(x,423);g.scale(1,Math.min(1.5,c.clientWidth*560/(360*c.clientHeight)));g.translate(-x,-423);box(x-27,369,54,54,'#fff',9);box(x-24,372,48,48,'#115fc8',6);
+ if(photo)g.drawImage(photo,x-24,372,48,48);else{g.textAlign='center';g.font='bold 29px system-ui';g.fillStyle='white';g.fillText(Array.from(driver)[0].toUpperCase(),x,406)}
+ g.restore();if(slow){box(98,24,164,38,'#ffce35',17);g.fillStyle='#102348';g.font='bold 16px system-ui';g.fillText('Sekinlashdingiz',180,49)}
+}
+window.onresize=draw;function frame(now){if(mode==='race'){tick(Math.min(.05,(now-last)/1000));draw()}last=now;requestAnimationFrame(frame)}
+draw();requestAnimationFrame(frame)
+</script></html>
